@@ -35,6 +35,10 @@
   const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   const dimOf = (pid, mid) => (state.dims[pid] || {})[mid] || [1, 1];
   const SIDE = { a: 'Links', b: 'Rechts' };
+  // Alter in Worten, gemessen am heutigen Jahr: „heute“, „vor 1 Jahr“, „vor 4 Jahren“
+  const NOW = new Date().getFullYear();
+  const ageOf = (y) => { const n = NOW - y; return n <= 0 ? 'heute' : n === 1 ? 'vor 1 Jahr' : `vor ${n} Jahren`; };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // Modelle eines Prompts in der Reihenfolge aus gallery.json (chronologisch)
   const modelsOf = (p) => state.data.models.filter((m) => p.images.includes(m.id));
@@ -66,20 +70,22 @@
   const ready = new Set();
   function showImage(img, pid, mid) {
     const full = src(pid, mid), small = src(pid, mid, true);
-    if (img.dataset.want === full) return;
+    if (img.dataset.want === full) return img._shown || Promise.resolve();
     img.dataset.want = full;
-    const put = (url) => {
-      if (img.dataset.want !== full) return;
-      img.src = url;
-      const done = () => { if (img.dataset.want === full) img.classList.remove('is-loading'); };
-      (img.decode ? img.decode() : Promise.resolve()).then(done, done);
-    };
-    if (ready.has(full)) return put(full);
-    img.classList.add('is-loading');
-    const pre = new Image(); pre.src = small;
-    pre.decode().then(() => { if (!ready.has(full)) put(small); }, () => {});
-    const big = new Image(); big.src = full;
-    big.decode().then(() => { ready.add(full); put(full); }, () => put(full));
+    return (img._shown = new Promise((res) => {
+      const put = (url, final) => {
+        if (img.dataset.want !== full) return res();
+        img.src = url;
+        const done = () => { if (img.dataset.want === full) img.classList.remove('is-loading'); if (final) res(); };
+        (img.decode ? img.decode() : Promise.resolve()).then(done, done);
+      };
+      if (ready.has(full)) return put(full, true);
+      img.classList.add('is-loading');
+      const pre = new Image(); pre.src = small;
+      pre.decode().then(() => { if (!ready.has(full)) put(small, false); }, () => {});
+      const big = new Image(); big.src = full;
+      big.decode().then(() => { ready.add(full); put(full, true); }, () => put(full, true));
+    }));
   }
   const preload = (pid, mid) => { const u = src(pid, mid); if (!ready.has(u)) { const i = new Image(); i.src = u; i.decode().then(() => ready.add(u), () => {}); } };
 
@@ -95,6 +101,9 @@
         <input class="cmp-range" type="range" min="0" max="100" value="50" step="0.5">
         <button type="button" class="cmp-zoom cmp-zoom--a" data-zoom="a"><span aria-hidden="true">⤢</span></button>
         <button type="button" class="cmp-zoom cmp-zoom--b" data-zoom="b"><span aria-hidden="true">⤢</span></button>
+        <div class="cmp-era" aria-live="polite"><b></b><span></span><em></em></div>
+        <ol class="cmp-steps" aria-hidden="true"></ol>
+        <button type="button" class="cmp-play" data-play><i aria-hidden="true">▶</i> <span>Zeitreise</span></button>
       </div>`);
     const q = (s) => el.querySelector(s);
     const range = q('.cmp-range');
@@ -103,6 +112,7 @@
     let dragging = false, cur = null;
     el.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button')) return;
+      stopPlay();
       dragging = true; el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); el.classList.remove('is-intro'); fromEvent(e);
     });
     el.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
@@ -111,6 +121,7 @@
     el.addEventListener('pointercancel', stop);
     range.addEventListener('input', () => set(+range.value));
     el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-play]')) return playing ? stopPlay() : play();
       const z = e.target.closest('[data-zoom]'); if (!z || !cur) return;
       const ms = modelsOf(cur.p);
       openLb(ms.map((m) => ({ p: cur.p, m })), ms.findIndex((m) => m.id === cur[z.dataset.zoom]));
@@ -120,22 +131,75 @@
       el.addEventListener('animationend', () => el.classList.remove('is-intro'), { once: true });
     }
 
-    function update(p, a, b) {
+    // Zeitreise: alle Modelle eines Prompts der Reihe nach, das neuere wischt über das ältere
+    let playing = 0, rest = null;
+    const jump = (v) => { el.classList.remove('is-glide'); set(v); void el.offsetWidth; };
+    const glide = (v) => { el.classList.add('is-glide'); set(v); };
+    async function play() {
+      if (!cur) return;
+      const p = cur.p, ms = modelsOf(p); if (ms.length < 2) return;
+      const me = ++playing; rest = { ...cur };
+      el.classList.remove('is-intro'); el.classList.add('is-play');
+      q('.cmp-play span').textContent = 'Stopp'; q('.cmp-play i').textContent = '■';
+      q('.cmp-steps').innerHTML = ms.map((m) => `<li style="--c:${m.color}"></li>`).join('');
+      ms.forEach((m) => preload(p.id, m.id));
+      const era = (i) => {
+        const m = ms[i];
+        q('.cmp-era b').textContent = year(m);
+        q('.cmp-era span').textContent = modelLabel(m);
+        q('.cmp-era em').textContent = ageOf(year(m));
+        q('.cmp-era').style.setProperty('--c', m.color);
+        q('.cmp-era').classList.remove('is-in'); void q('.cmp-era').offsetWidth; q('.cmp-era').classList.add('is-in');
+        q('.cmp-steps').querySelectorAll('li').forEach((li, k) => li.classList.toggle('is-on', k <= i));
+      };
+      await paint(p, ms[0].id, ms[1].id); if (me !== playing) return;
+      jump(100); era(0);
+      await wait(1500);
+      for (let i = 1; i < ms.length; i++) {
+        if (me !== playing) return;
+        if (i > 1) {
+          // links unsichtbar auf das gerade gezeigte Bild stellen, dann Regler zurück, dann rechts das nächste laden
+          await paint(p, ms[i - 1].id, ms[i - 1].id); if (me !== playing) return;
+          jump(100);
+          await paint(p, ms[i - 1].id, ms[i].id); if (me !== playing) return;
+        }
+        glide(0); era(i);
+        await wait(1100 + 1500);
+      }
+      if (me === playing) stopPlay();
+    }
+    function stopPlay() {
+      if (!playing) return;
+      playing = 0;
+      el.classList.remove('is-play'); q('.cmp-era').classList.remove('is-in');
+      q('.cmp-play span').textContent = 'Zeitreise'; q('.cmp-play i').textContent = '▶';
+      const r = rest; rest = null;
+      if (r) { paint(r.p, r.a, r.b); glide(50); setTimeout(() => el.classList.remove('is-glide'), 700); }
+    }
+
+    function update(p, a, b) { if (playing) { playing = 0; rest = null; stopPlayUi(); } return paint(p, a, b); }
+    function stopPlayUi() {
+      el.classList.remove('is-play', 'is-glide'); q('.cmp-era').classList.remove('is-in');
+      q('.cmp-play span').textContent = 'Zeitreise'; q('.cmp-play i').textContent = '▶'; set(50);
+    }
+    function paint(p, a, b) {
       cur = { p, a, b };
+      q('.cmp-play').hidden = modelsOf(p).length < 3;
       const L = state.models.get(a), R = state.models.get(b);
       // Gemeinsamer Rahmen: gleiches Format → dieses Format, sonst 1:1. Beide Bilder füllen ihn ganz.
       const ra = dimOf(p.id, a)[0] / dimOf(p.id, a)[1], rb = dimOf(p.id, b)[0] / dimOf(p.id, b)[1];
       const same = Math.abs(ra - rb) / ra < 0.03;
       el.style.setProperty('--ar', same ? Math.max(0.75, Math.min(1.6, ra)).toFixed(4) : 1);
-      showImage(q('.cmp-a'), p.id, a); q('.cmp-a').alt = `${modelLabel(L)}: ${p.title}`;
-      showImage(q('.cmp-b'), p.id, b); q('.cmp-b').alt = `${modelLabel(R)}: ${p.title}`;
-      const tag = (m) => `${esc(modelLabel(m))}<small>${year(m)}</small>`;
+      const shown = Promise.all([showImage(q('.cmp-a'), p.id, a), showImage(q('.cmp-b'), p.id, b)]);
+      q('.cmp-a').alt = `${modelLabel(L)}: ${p.title}`; q('.cmp-b').alt = `${modelLabel(R)}: ${p.title}`;
+      const tag = (m) => `<b>${year(m)}</b><span>${esc(modelLabel(m))}<i> · ${ageOf(year(m))}</i></span>`;
       q('.cmp-tag--a').innerHTML = tag(L); q('.cmp-tag--a').style.setProperty('--c', L.color);
       q('.cmp-tag--b').innerHTML = tag(R); q('.cmp-tag--b').style.setProperty('--c', R.color);
       range.setAttribute('aria-label', `Vergleich: ${modelLabel(L)} links, ${modelLabel(R)} rechts`);
       q('.cmp-zoom--a').setAttribute('aria-label', `${modelLabel(L)} ganz ansehen`);
       q('.cmp-zoom--b').setAttribute('aria-label', `${modelLabel(R)} ganz ansehen`);
       q('.cmp-zoom--a').title = q('.cmp-zoom--b').title = same ? 'Groß ansehen' : 'Ganzes Bild ansehen (hier beschnitten)';
+      return shown;
     }
     return { el, update };
   }
@@ -210,22 +274,25 @@
       const key = items.map((x) => `${x.m.id}:${x.p ? x.p.id : ''}:${x.refused ? 1 : 0}`).join('|');
       if (rail.dataset.key !== key) {
         rail.dataset.key = key;
-        let html = '', prev = null;
+        let html = '', open = null;
         for (const { m, p, refused, foreign } of items) {
-          const gap = prev ? year(m) - year(prev) : 0;
-          if (gap >= 1) html += `<span class="rail-gap" aria-hidden="true"><i></i><em>+${gap} ${gap === 1 ? 'Jahr' : 'Jahre'}</em><i></i></span>`;
+          const y = year(m);
+          if (y !== open) {
+            if (open !== null) html += '</div></div>';
+            html += `<div class="rail-group"><p class="rail-year"><b>${y}</b><span>${ageOf(y)}</span></p><div class="rail-row">`;
+            open = y;
+          }
           html += `
             <button type="button" class="rail-item" data-id="${m.id}" style="--c:${m.color}" ${p ? '' : 'disabled'} ${foreign ? 'data-foreign' : ''}
               title="${esc(modelLabel(m))} · ${esc(fmtMonth.format(new Date(m.date)))}${foreign ? ' · wechselt zu „' + esc(p.title) + '“' : ''}">
               <span class="rail-thumb">${p
                 ? `<img src="${src(p.id, m.id, true)}" alt="" loading="lazy" decoding="async">`
                 : `<em>${refused ? 'verweigert' : 'kein Bild'}</em>`}<span class="rail-badge"></span></span>
-              <span class="rail-dot"></span>
               <strong>${esc(shortLabel(m))}</strong>
               <small><span>${esc(subLabel(m))}</span><span>${esc(fmtShort.format(new Date(m.date)))}</span></small>
             </button>`;
-          prev = m;
         }
+        if (open !== null) html += '</div></div>';
         rail.innerHTML = html;
       }
       last = { a, b };
@@ -287,7 +354,7 @@
         <section class="tl" aria-labelledby="tl-h">
           <div class="section-head">
             <h2 id="tl-h">Zeitleiste</h2>
-            <p>${data.models.length} Modelle von ${year(first)} bis ${year(last)}. Wähle zwei und zieh den Regler.</p>
+            <p>Von ${year(first)} bis ${year(last)}: links das ältere Bild, rechts das neuere. Oder starte die Zeitreise im Bild.</p>
           </div>
           <div class="tl-picker"></div>
         </section>
@@ -388,8 +455,8 @@
     }
     const shown = pick.slice(0, 4), more = slots.length - shown.length;
     const cells = shown.map(({ m, has: ok, refused }) => ok
-      ? `<span class="tile"><img src="${src(p.id, m.id, true)}" alt="" loading="lazy" decoding="async"><b style="--c:${m.color}">${esc(modelLabel(m))}</b></span>`
-      : `<span class="tile tile--empty"><b>${esc(modelLabel(m))}</b><em>${refused ? 'verweigert' : 'kein Bild'}</em></span>`).join('');
+      ? `<span class="tile"><img src="${src(p.id, m.id, true)}" alt="" loading="lazy" decoding="async"><b style="--c:${m.color}"><i>${year(m)}</i> ${esc(shortLabel(m))}</b></span>`
+      : `<span class="tile tile--empty"><b>${year(m)} · ${esc(shortLabel(m))}</b><em>${refused ? 'verweigert' : 'kein Bild'}</em></span>`).join('');
     return `
       <li data-origin="${origin.id}">
         <a class="card" href="#/p/${esc(p.id)}">
@@ -434,7 +501,7 @@
         <section class="all" aria-labelledby="all-h">
           <div class="section-head">
             <h2 id="all-h">Alle Ergebnisse</h2>
-            <p>${ms.length} Bilder zu diesem Prompt. Klick für die volle Ansicht.</p>
+            <p>${ms.length} Bilder, vom ältesten zum neuesten. Klick für die volle Ansicht.</p>
           </div>
           <div class="grid"></div>
         </section>
@@ -494,6 +561,7 @@
             <img src="${src(p.id, m.id, true)}" srcset="${src(p.id, m.id, true)} 640w, ${src(p.id, m.id)} ${w}w"
               sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="${esc(modelLabel(m))}: ${esc(p.title)}" loading="lazy" decoding="async">
             <span class="shot-side"></span>
+            <span class="shot-year"><b>${year(m)}</b> ${ageOf(year(m))}</span>
           </button>
           <figcaption>
             <strong>${esc(modelLabel(m))}</strong>
@@ -547,7 +615,7 @@
     lbImg.parentElement.style.setProperty('--w', Math.max(w, 640) + 'px');
     showImage(lbImg, p.id, m.id);
     lbImg.alt = `${modelLabel(m)}: ${p.title}`;
-    lbCap.innerHTML = `<strong style="--c:${m.color}">${esc(modelLabel(m))}</strong> ${esc(m.maker)} · ${esc(fmtMonth.format(new Date(m.date)))} <span>${state.lbIndex + 1} / ${n}</span>`;
+    lbCap.innerHTML = `<b>${year(m)}</b><strong style="--c:${m.color}">${esc(modelLabel(m))}</strong> ${esc(fmtMonth.format(new Date(m.date)))} · ${ageOf(year(m))} <span>${state.lbIndex + 1} / ${n}</span>`;
     lb.classList.toggle('is-single', n < 2);
     for (const d of [1, -1]) { const x = state.lbList[(state.lbIndex + d + n) % n]; preload(x.p.id, x.m.id); }
   }
