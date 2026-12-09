@@ -3,10 +3,11 @@
 //   originals/<prompt-id>/<model-id>.png|jpg|jpeg|webp
 //     → public/images/<prompt-id>/<model-id>.webp     (max. 1600 px)
 //     → public/images/<prompt-id>/<model-id>-sm.webp  (max. 640 px, Vorschau)
+//     → public/data/dims.json                         (Breite/Höhe je Bild)
 //
 // Aufruf: npm run images            (nur neue/geänderte Bilder)
 //         npm run images -- --force (alles neu)
-import { readdir, stat, mkdir, readFile } from 'node:fs/promises';
+import { readdir, stat, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, parse } from 'node:path';
 import sharp from 'sharp';
 
@@ -41,6 +42,19 @@ for (const pid of await readdir(SRC).catch(() => [])) {
     }
   }
 }
+
+// Abmessungen aller Bilder → public/data/dims.json (die App braucht sie für ruhiges Layout)
+const dims = {};
+for (const pid of (await readdir(OUT)).sort()) {
+  const dir = join(OUT, pid);
+  if (!(await stat(dir)).isDirectory()) continue;
+  for (const file of (await readdir(dir)).sort()) {
+    if (!file.endsWith('.webp') || file.endsWith('-sm.webp')) continue;
+    const { width, height } = await sharp(join(dir, file)).metadata();
+    (dims[pid] ??= {})[parse(file).name] = [width, height];
+  }
+}
+await writeFile('public/data/dims.json', JSON.stringify(dims) + '\n');
 
 // Kontrolle: Passt gallery.json zu den Bildern?
 const data = JSON.parse(await readFile('public/data/gallery.json', 'utf8'));

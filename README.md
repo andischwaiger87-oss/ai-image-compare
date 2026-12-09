@@ -53,6 +53,15 @@ Danach die Bilder als `originals/<prompt-id>/flux-2.png` ablegen und `npm run im
 `"current": true` markiert die heutigen Vergleichsmodelle. Sie erscheinen bei jedem Prompt,
 auch ohne Bild. Alte Ausgangsmodelle (Midjourney V3/V4/V5) erscheinen nur dort, wo es ein Bild gibt.
 
+Bekommt ein Anbieter ein neues Modell (z. B. Gemini Nano Banana 2 → 3), beim alten Eintrag
+`"current": true` entfernen und den neuen Eintrag mit `"current": true` anlegen. Die alten Bilder
+bleiben sichtbar und lassen sich in der Zeitleiste mit dem Nachfolger vergleichen.
+
+`npm run images` schreibt zusätzlich `public/data/dims.json` (Breite/Höhe je Bild). Die App
+braucht die Datei für den Vergleichsrahmen und die Großansicht, also mit committen.
+Am besten alle Bilder in 1:1 erzeugen. Bei unterschiedlichen Formaten schneidet der
+Schieberegler beide Bilder auf 1:1 zu, die Großansicht zeigt immer das ganze Bild.
+
 ## Verweigert und Hinweise
 
 Pro Prompt optional:

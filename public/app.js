@@ -1,5 +1,6 @@
 /* KI-Bildvergleich – mosaik
- * Daten: /data/gallery.json
+ * Daten:  /data/gallery.json  (Modelle + Prompts, von Hand gepflegt)
+ *         /data/dims.json     (Bildgrößen, erzeugt von `npm run images`)
  * Bilder: /images/<prompt-id>/<model-id>.webp  (+ <model-id>-sm.webp als Vorschau)
  */
 (() => {
@@ -10,9 +11,17 @@
   const lbImg = document.getElementById('lb-img');
   const lbCap = document.getElementById('lb-cap');
 
-  const state = { data: null, models: new Map(), mode: 'grid', pair: null, lbList: [], lbIndex: 0, filter: 'all' };
+  const state = {
+    data: null, dims: {}, models: new Map(),
+    want: { a: null, b: null },   // zuletzt gewähltes Paar, bleibt beim Blättern erhalten
+    side: 'b',                    // Seite, die die Zeitleiste gerade belegt
+    filter: 'all',
+    route: '', homeScroll: 0,
+    lbList: [], lbIndex: 0,
+  };
 
   const fmtMonth = new Intl.DateTimeFormat('de-AT', { month: 'long', year: 'numeric' });
+  const fmtShort = new Intl.DateTimeFormat('de-AT', { month: 'short', year: 'numeric' });
   const fmtDay = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'long', year: 'numeric' });
 
   // ---------- helpers ----------
@@ -20,59 +29,235 @@
   const pad = (n) => String(n).padStart(2, '0');
   const src = (pid, mid, small) => `/images/${pid}/${mid}${small ? '-sm' : ''}.webp`;
   const modelLabel = (m) => [m.name, m.version].filter(Boolean).join(' ');
+  const shortLabel = (m) => m.version || m.name;            // „V4“, „Nano Banana 3“, „ChatGPT“
+  const subLabel = (m) => (m.version ? m.name : m.maker);   // „Midjourney“, „Gemini“, „OpenAI“
   const year = (m) => new Date(m.date).getFullYear();
   const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  const dimOf = (pid, mid) => (state.dims[pid] || {})[mid] || [1, 1];
+  const SIDE = { a: 'Links', b: 'Rechts' };
 
-  // Modelle eines Prompts in der globalen Reihenfolge (chronologisch, wie in gallery.json)
+  // Modelle eines Prompts in der Reihenfolge aus gallery.json (chronologisch)
   const modelsOf = (p) => state.data.models.filter((m) => p.images.includes(m.id));
+  const has = (p, mid) => p.images.includes(mid);
 
-  // Alle Plätze eines Prompts: vorhandene Bilder + aktuelle Modelle ohne Bild (verweigert/fehlt)
+  // Alle Plätze eines Prompts: Bilder + verweigerte Anfragen + aktuelle Modelle ohne Bild
   const slotsOf = (p) => state.data.models
-    .filter((m) => p.images.includes(m.id) || m.current)
-    .map((m) => ({ m, has: p.images.includes(m.id), refused: (p.refused || []).includes(m.id), note: (p.notes || {})[m.id] }));
+    .filter((m) => has(p, m.id) || (p.refused || []).includes(m.id) || m.current)
+    .map((m) => ({ m, has: has(p, m.id), refused: (p.refused || []).includes(m.id), note: (p.notes || {})[m.id] }));
 
-  // Ältestes Bild eines Prompts (z. B. Midjourney V3/V4/V5)
-  const originOf = (p) => modelsOf(p).find((m) => !m.current);
+  // Ältestes Bild eines Prompts (Midjourney V3/V4/V5)
+  const originOf = (p) => modelsOf(p).find((m) => !m.current) || modelsOf(p)[0];
 
-  // ---------- compare slider ----------
-  function compare(p, leftId, rightId, { hero = false } = {}) {
-    const L = state.models.get(leftId), R = state.models.get(rightId);
+  // Sinnvolles Paar für einen Prompt: gewünschtes Paar, sonst „Ausgangsbild vs. Nachfolger desselben Anbieters“
+  function resolvePair(p, wantA, wantB) {
+    const ms = modelsOf(p), origin = originOf(p);
+    let a = has(p, wantA) ? wantA : origin.id;
+    let b = has(p, wantB) ? wantB : null;
+    if (!b || b === a) {
+      const later = ms.filter((m) => m.id !== a && m.current);
+      b = (later.find((m) => m.maker === state.models.get(a).maker) || later[0] || ms.find((m) => m.id !== a) || ms[0]).id;
+    }
+    return { a, b };
+  }
+
+  // ---------- Bilder ohne Aufblitzen wechseln ----------
+  // Ein <img> zeigt sein altes Bild, bis das neue geladen ist. Darum: ausblenden,
+  // sofort die (meist schon geladene) Vorschau zeigen, dann auf das große Bild wechseln.
+  const ready = new Set();
+  function showImage(img, pid, mid) {
+    const full = src(pid, mid), small = src(pid, mid, true);
+    if (img.dataset.want === full) return;
+    img.dataset.want = full;
+    const put = (url) => {
+      if (img.dataset.want !== full) return;
+      img.src = url;
+      const done = () => { if (img.dataset.want === full) img.classList.remove('is-loading'); };
+      (img.decode ? img.decode() : Promise.resolve()).then(done, done);
+    };
+    if (ready.has(full)) return put(full);
+    img.classList.add('is-loading');
+    const pre = new Image(); pre.src = small;
+    pre.decode().then(() => { if (!ready.has(full)) put(small); }, () => {});
+    const big = new Image(); big.src = full;
+    big.decode().then(() => { ready.add(full); put(full); }, () => put(full));
+  }
+  const preload = (pid, mid) => { const u = src(pid, mid); if (!ready.has(u)) { const i = new Image(); i.src = u; i.decode().then(() => ready.add(u), () => {}); } };
+
+  // ---------- Vergleichs-Bühne (Schieberegler) ----------
+  function createStage({ hero = false } = {}) {
     const el = h(`
       <div class="cmp${hero ? ' cmp--hero' : ''}" style="--pos:50%">
-        <img class="cmp-img cmp-a" src="${src(p.id, L.id)}" alt="${esc(modelLabel(L))}: ${esc(p.title)}" draggable="false">
-        <img class="cmp-img cmp-b" src="${src(p.id, R.id)}" alt="${esc(modelLabel(R))}: ${esc(p.title)}" draggable="false">
-        <span class="cmp-tag cmp-tag--a" style="--c:${L.color}">${esc(modelLabel(L))}<small>${year(L)}</small></span>
-        <span class="cmp-tag cmp-tag--b" style="--c:${R.color}">${esc(modelLabel(R))}<small>${year(R)}</small></span>
+        <img class="cmp-img cmp-a is-loading" alt="" draggable="false">
+        <img class="cmp-img cmp-b is-loading" alt="" draggable="false">
+        <span class="cmp-tag cmp-tag--a"></span>
+        <span class="cmp-tag cmp-tag--b"></span>
         <div class="cmp-handle" aria-hidden="true"><span></span></div>
-        <input class="cmp-range" type="range" min="0" max="100" value="50" step="0.5"
-          aria-label="Vergleich: ${esc(modelLabel(L))} links, ${esc(modelLabel(R))} rechts">
+        <input class="cmp-range" type="range" min="0" max="100" value="50" step="0.5">
+        <button type="button" class="cmp-zoom cmp-zoom--a" data-zoom="a"><span aria-hidden="true">⤢</span></button>
+        <button type="button" class="cmp-zoom cmp-zoom--b" data-zoom="b"><span aria-hidden="true">⤢</span></button>
       </div>`);
-    const range = el.querySelector('.cmp-range');
+    const q = (s) => el.querySelector(s);
+    const range = q('.cmp-range');
     const set = (v) => { v = Math.max(0, Math.min(100, v)); el.style.setProperty('--pos', v + '%'); range.value = v; };
     const fromEvent = (e) => { const r = el.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
-    let dragging = false;
-    el.addEventListener('pointerdown', (e) => { dragging = true; el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); fromEvent(e); });
+    let dragging = false, cur = null;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      dragging = true; el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); el.classList.remove('is-intro'); fromEvent(e);
+    });
     el.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
     const stop = () => { dragging = false; el.classList.remove('is-drag'); };
     el.addEventListener('pointerup', stop);
     el.addEventListener('pointercancel', stop);
     range.addEventListener('input', () => set(+range.value));
+    el.addEventListener('click', (e) => {
+      const z = e.target.closest('[data-zoom]'); if (!z || !cur) return;
+      const ms = modelsOf(cur.p);
+      openLb(ms.map((m) => ({ p: cur.p, m })), ms.findIndex((m) => m.id === cur[z.dataset.zoom]));
+    });
     if (hero) {
-      // kleine Einladung zum Ziehen
       requestAnimationFrame(() => el.classList.add('is-intro'));
       el.addEventListener('animationend', () => el.classList.remove('is-intro'), { once: true });
     }
-    return el;
+
+    function update(p, a, b) {
+      cur = { p, a, b };
+      const L = state.models.get(a), R = state.models.get(b);
+      // Gemeinsamer Rahmen: gleiches Format → dieses Format, sonst 1:1. Beide Bilder füllen ihn ganz.
+      const ra = dimOf(p.id, a)[0] / dimOf(p.id, a)[1], rb = dimOf(p.id, b)[0] / dimOf(p.id, b)[1];
+      const same = Math.abs(ra - rb) / ra < 0.03;
+      el.style.setProperty('--ar', same ? Math.max(0.75, Math.min(1.6, ra)).toFixed(4) : 1);
+      showImage(q('.cmp-a'), p.id, a); q('.cmp-a').alt = `${modelLabel(L)}: ${p.title}`;
+      showImage(q('.cmp-b'), p.id, b); q('.cmp-b').alt = `${modelLabel(R)}: ${p.title}`;
+      const tag = (m) => `${esc(modelLabel(m))}<small>${year(m)}</small>`;
+      q('.cmp-tag--a').innerHTML = tag(L); q('.cmp-tag--a').style.setProperty('--c', L.color);
+      q('.cmp-tag--b').innerHTML = tag(R); q('.cmp-tag--b').style.setProperty('--c', R.color);
+      range.setAttribute('aria-label', `Vergleich: ${modelLabel(L)} links, ${modelLabel(R)} rechts`);
+      q('.cmp-zoom--a').setAttribute('aria-label', `${modelLabel(L)} ganz ansehen`);
+      q('.cmp-zoom--b').setAttribute('aria-label', `${modelLabel(R)} ganz ansehen`);
+      q('.cmp-zoom--a').title = q('.cmp-zoom--b').title = same ? 'Groß ansehen' : 'Ganzes Bild ansehen (hier beschnitten)';
+    }
+    return { el, update };
   }
 
-  // ---------- views ----------
+  // ---------- Zeitleiste: wählt die Modelle für links und rechts ----------
+  // `resolve(m)` liefert den Prompt, aus dem das Vorschaubild kommt (null = kein Bild).
+  function createPicker({ onPick, onSwap }) {
+    const el = h(`
+      <div class="picker">
+        <div class="sides" role="group" aria-label="Seite wählen">
+          <button type="button" class="side" data-side="a"><small>Links</small><b></b></button>
+          <button type="button" class="swap" aria-label="Seiten tauschen" title="Seiten tauschen"><span aria-hidden="true">⇄</span></button>
+          <button type="button" class="side" data-side="b"><small>Rechts</small><b></b></button>
+        </div>
+        <p class="picker-hint" aria-live="polite"></p>
+        <div class="rail-wrap">
+          <button type="button" class="rail-nav rail-nav--prev" aria-label="Zeitleiste zurück" tabindex="-1">‹</button>
+          <div class="rail" role="group" aria-label="Zeitleiste der Modelle"></div>
+          <button type="button" class="rail-nav rail-nav--next" aria-label="Zeitleiste weiter" tabindex="-1">›</button>
+        </div>
+      </div>`);
+    const rail = el.querySelector('.rail');
+    const wrap = el.querySelector('.rail-wrap');
+
+    const edges = () => {
+      wrap.classList.toggle('can-prev', rail.scrollLeft > 4);
+      wrap.classList.toggle('can-next', rail.scrollLeft < rail.scrollWidth - rail.clientWidth - 4);
+    };
+    rail.addEventListener('scroll', edges, { passive: true });
+    new ResizeObserver(edges).observe(rail);
+    el.querySelector('.rail-nav--prev').addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth * 0.7, behavior: 'smooth' }));
+    el.querySelector('.rail-nav--next').addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * 0.7, behavior: 'smooth' }));
+    // Mausrad scrollt die Leiste seitwärts (nur wenn sie überläuft)
+    rail.addEventListener('wheel', (e) => {
+      if (rail.scrollWidth <= rail.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const max = rail.scrollWidth - rail.clientWidth;
+      if ((e.deltaY < 0 && rail.scrollLeft <= 0) || (e.deltaY > 0 && rail.scrollLeft >= max)) return;
+      e.preventDefault(); rail.scrollLeft += e.deltaY;
+    }, { passive: false });
+
+    el.querySelector('.sides').addEventListener('click', (e) => {
+      if (e.target.closest('.swap')) return onSwap();
+      const s = e.target.closest('.side'); if (!s) return;
+      state.side = s.dataset.side; paint();
+    });
+    rail.addEventListener('click', (e) => {
+      const b = e.target.closest('.rail-item'); if (!b || b.disabled) return;
+      onPick(b.dataset.id);
+    });
+
+    let last = null;
+    function paint() {
+      if (!last) return;
+      const { a, b } = last;
+      el.querySelectorAll('.side').forEach((s) => {
+        const m = state.models.get(s.dataset.side === 'a' ? a : b);
+        s.setAttribute('aria-pressed', s.dataset.side === state.side);
+        s.style.setProperty('--c', m.color);
+        s.querySelector('b').textContent = modelLabel(m);
+      });
+      el.querySelector('.picker-hint').textContent = `Tippe auf ein Modell, um es ${state.side === 'a' ? 'links' : 'rechts'} zu zeigen.`;
+      rail.querySelectorAll('.rail-item').forEach((it) => {
+        const on = it.dataset.id === a ? 'a' : it.dataset.id === b ? 'b' : '';
+        it.dataset.on = on;
+        it.setAttribute('aria-pressed', !!on);
+        it.querySelector('.rail-badge').textContent = on ? SIDE[on] : '';
+      });
+    }
+
+    // items: [{ m, p (Prompt für die Vorschau oder null), refused, foreign }]
+    function update(items, a, b) {
+      const key = items.map((x) => `${x.m.id}:${x.p ? x.p.id : ''}:${x.refused ? 1 : 0}`).join('|');
+      if (rail.dataset.key !== key) {
+        rail.dataset.key = key;
+        let html = '', prev = null;
+        for (const { m, p, refused, foreign } of items) {
+          const gap = prev ? year(m) - year(prev) : 0;
+          if (gap >= 1) html += `<span class="rail-gap" aria-hidden="true"><i></i><em>+${gap} ${gap === 1 ? 'Jahr' : 'Jahre'}</em><i></i></span>`;
+          html += `
+            <button type="button" class="rail-item" data-id="${m.id}" style="--c:${m.color}" ${p ? '' : 'disabled'} ${foreign ? 'data-foreign' : ''}
+              title="${esc(modelLabel(m))} · ${esc(fmtMonth.format(new Date(m.date)))}${foreign ? ' · wechselt zu „' + esc(p.title) + '“' : ''}">
+              <span class="rail-thumb">${p
+                ? `<img src="${src(p.id, m.id, true)}" alt="" loading="lazy" decoding="async">`
+                : `<em>${refused ? 'verweigert' : 'kein Bild'}</em>`}<span class="rail-badge"></span></span>
+              <span class="rail-dot"></span>
+              <strong>${esc(shortLabel(m))}</strong>
+              <small><span>${esc(subLabel(m))}</span><span>${esc(fmtShort.format(new Date(m.date)))}</span></small>
+            </button>`;
+          prev = m;
+        }
+        rail.innerHTML = html;
+      }
+      last = { a, b };
+      paint();
+      // gewähltes Modell der aktiven Seite in den sichtbaren Bereich holen (ohne die Seite zu scrollen)
+      requestAnimationFrame(() => {
+        const it = rail.querySelector(`.rail-item[data-id="${state.side === 'a' ? a : b}"]`);
+        if (it) {
+          const l = it.offsetLeft - rail.offsetLeft, r = l + it.offsetWidth;
+          if (l < rail.scrollLeft + 24) rail.scrollTo({ left: l - 48, behavior: 'smooth' });
+          else if (r > rail.scrollLeft + rail.clientWidth - 24) rail.scrollTo({ left: r - rail.clientWidth + 48, behavior: 'smooth' });
+        }
+        edges();
+      });
+    }
+    return { el, update };
+  }
+
+  // Auswahl anwenden: gewähltes Modell auf die aktive Seite; liegt es schon auf der anderen, wird getauscht.
+  function applyPick(pair, id) {
+    const other = state.side === 'a' ? 'b' : 'a';
+    if (pair[state.side] === id) return pair;
+    if (pair[other] === id) return { a: pair.b, b: pair.a };
+    return { ...pair, [state.side]: id };
+  }
+
+  // ---------- Startseite ----------
   function home() {
     const { data } = state;
     const total = data.prompts.reduce((n, p) => n + p.images.length, 0);
     const first = data.models[0], last = data.models[data.models.length - 1];
     const span = year(last) - year(first);
-    const hero = data.prompts.find((p) => p.images.includes('mj-v4') && p.images.includes('mj-v8-2')) || data.prompts[0];
-    const heroModels = modelsOf(hero);
 
     const el = h(`
       <div class="home">
@@ -87,22 +272,24 @@
               <div><dt>Bilder</dt><dd>${total}</dd></div>
               <div><dt>Jahre</dt><dd>${span}</dd></div>
             </dl>
-            <a class="btn" href="#/p/${esc(hero.id)}">Vergleich ansehen <span aria-hidden="true">→</span></a>
+            <a class="btn" href="#prompts-h" data-scroll>Alle ${data.prompts.length} Prompts <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-visual">
             <div class="hero-cmp"></div>
-            <p class="hint"><span aria-hidden="true">↔</span> Ziehen zum Vergleichen · „${esc(hero.title)}“</p>
+            <div class="hero-nav">
+              <button type="button" data-step="-1" aria-label="Vorheriger Prompt">‹</button>
+              <a class="hero-title" href="#/"></a>
+              <button type="button" data-step="1" aria-label="Nächster Prompt">›</button>
+            </div>
           </div>
         </section>
 
-        <section class="timeline" aria-label="Modelle">
-          ${data.models.map((m) => `
-            <div class="tl-item" style="--c:${m.color}">
-              <span class="tl-dot"></span>
-              <span class="tl-date">${esc(fmtMonth.format(new Date(m.date)))}</span>
-              <strong>${esc(modelLabel(m))}</strong>
-              <span class="tl-maker">${esc(m.maker)}</span>
-            </div>`).join('')}
+        <section class="tl" aria-labelledby="tl-h">
+          <div class="section-head">
+            <h2 id="tl-h">Zeitleiste</h2>
+            <p>${data.models.length} Modelle von ${year(first)} bis ${year(last)}. Wähle zwei und zieh den Regler.</p>
+          </div>
+          <div class="tl-picker"></div>
         </section>
 
         <section class="prompts" aria-labelledby="prompts-h">
@@ -117,8 +304,49 @@
         </section>
       </div>`);
 
-    el.querySelector('.hero-cmp').append(compare(hero, heroModels[0].id, heroModels[1].id, { hero: true }));
+    // Hero: Bühne + Zeitleiste. Hat der gezeigte Prompt ein Modell nicht, wechselt die Bühne zu einem Prompt, der es hat.
+    let p = state.heroP && data.prompts.find((x) => x.id === state.heroP) || data.prompts[0];
+    let pair = resolvePair(p, state.want.a, state.want.b);
+    const stage = createStage({ hero: !state.heroP });
+    const picker = createPicker({
+      onPick(id) {
+        if (!has(p, id)) {
+          p = data.prompts.find((x) => has(x, id));
+          pair = resolvePair(p, state.side === 'a' ? id : pair.a, state.side === 'b' ? id : pair.b);
+        } else pair = applyPick(pair, id);
+        remember(); paint(true);
+      },
+      onSwap() { pair = { a: pair.b, b: pair.a }; remember(); paint(); },
+    });
+    const remember = () => { state.want = { ...pair }; state.heroP = p.id; };
+    const paint = (reveal) => {
+      stage.update(p, pair.a, pair.b);
+      picker.update(data.models.map((m) => {
+        const from = has(p, m.id) ? p : data.prompts.find((x) => has(x, m.id)) || null;
+        return { m, p: from, foreign: !!from && from !== p };
+      }), pair.a, pair.b);
+      const t = el.querySelector('.hero-title');
+      t.href = `#/p/${p.id}/${pair.a}/${pair.b}`;
+      t.innerHTML = `<small>${pad(data.prompts.indexOf(p) + 1)}</small> ${esc(p.title)} <span aria-hidden="true">→</span>`;
+      if (reveal) {
+        const r = stage.el.getBoundingClientRect();
+        if (r.top < 60 || r.bottom > innerHeight) stage.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    };
+    el.querySelector('.hero-cmp').append(stage.el);
+    el.querySelector('.tl-picker').append(picker.el);
+    el.querySelector('.hero-nav').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const n = data.prompts.length;
+      p = data.prompts[(data.prompts.indexOf(p) + +b.dataset.step + n) % n];
+      pair = resolvePair(p, state.want.a, state.want.b);
+      state.heroP = p.id; paint();
+    });
+    paint();
 
+    el.querySelector('[data-scroll]').addEventListener('click', (e) => {
+      e.preventDefault(); el.querySelector('#prompts-h').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     const chips = el.querySelector('.chips');
     if (chips) chips.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
@@ -132,8 +360,8 @@
 
   function filters() {
     const { data } = state;
-    const origins = data.models.filter((m) => !m.current)
-      .map((m) => ({ m, n: data.prompts.filter((p) => originOf(p)?.id === m.id).length }))
+    const origins = data.models
+      .map((m) => ({ m, n: data.prompts.filter((p) => originOf(p).id === m.id).length }))
       .filter((x) => x.n);
     if (origins.length < 2) return '';
     const f = state.filter || 'all';
@@ -149,15 +377,23 @@
     root.querySelectorAll('.cards > li').forEach((li) => { li.hidden = f !== 'all' && li.dataset.origin !== f; });
   }
 
+  // Karte: Ausgangsbild + das jeweils neueste Modell je Anbieter (höchstens vier Kacheln)
   function card(p, i) {
-    const origin = originOf(p);
-    const cells = slotsOf(p).slice(0, 4).map(({ m, has, refused }) => has
+    const slots = slotsOf(p), origin = originOf(p);
+    const rest = slots.filter((s) => s.m !== origin);
+    const pick = [slots.find((s) => s.m === origin)];
+    for (const maker of [...new Set(rest.map((s) => s.m.maker))]) {
+      const own = rest.filter((s) => s.m.maker === maker);
+      pick.push(own.filter((s) => s.has).pop() || own.pop());
+    }
+    const shown = pick.slice(0, 4), more = slots.length - shown.length;
+    const cells = shown.map(({ m, has: ok, refused }) => ok
       ? `<span class="tile"><img src="${src(p.id, m.id, true)}" alt="" loading="lazy" decoding="async"><b style="--c:${m.color}">${esc(modelLabel(m))}</b></span>`
       : `<span class="tile tile--empty"><b>${esc(modelLabel(m))}</b><em>${refused ? 'verweigert' : 'kein Bild'}</em></span>`).join('');
     return `
-      <li data-origin="${origin ? origin.id : ''}">
+      <li data-origin="${origin.id}">
         <a class="card" href="#/p/${esc(p.id)}">
-          <span class="card-mosaic">${cells}</span>
+          <span class="card-mosaic" data-n="${shown.length}">${cells}${more > 0 ? `<i class="card-more">+${more} ${more === 1 ? 'Modell' : 'Modelle'}</i>` : ''}</span>
           <span class="card-body">
             <span class="num">${pad(i + 1)}</span>
             <span class="card-title">${esc(p.title)}</span>
@@ -167,7 +403,8 @@
       </li>`;
   }
 
-  function detail(id) {
+  // ---------- Detailseite ----------
+  function detail(id, wantA, wantB) {
     const { data } = state;
     const i = data.prompts.findIndex((p) => p.id === id);
     if (i < 0) return notFound();
@@ -175,11 +412,7 @@
     const ms = modelsOf(p);
     const prev = data.prompts[(i - 1 + data.prompts.length) % data.prompts.length];
     const next = data.prompts[(i + 1) % data.prompts.length];
-
-    // Standardpaar: die ersten beiden Modelle (Midjourney V4 vs. V8.2)
-    if (!state.pair || state.pair.pid !== p.id) {
-      state.pair = { pid: p.id, a: ms[0].id, b: (ms[1] || ms[0]).id };
-    }
+    let pair = resolvePair(p, wantA || state.want.a, wantB || state.want.b);
 
     const el = h(`
       <article class="detail">
@@ -193,19 +426,18 @@
           </div>
         </header>
 
-        <div class="toolbar">
-          <div class="seg" role="tablist" aria-label="Ansicht">
-            <button role="tab" data-mode="grid" aria-selected="${state.mode === 'grid'}">Nebeneinander</button>
-            <button role="tab" data-mode="compare" aria-selected="${state.mode === 'compare'}">Vergleich</button>
-          </div>
-          <div class="pickers" ${state.mode === 'compare' ? '' : 'hidden'}>
-            <label><span>Links</span><select data-side="a">${opts(ms, state.pair.a)}</select></label>
-            <span class="vs">vs</span>
-            <label><span>Rechts</span><select data-side="b">${opts(ms, state.pair.b)}</select></label>
-          </div>
-        </div>
+        <section class="duel" aria-label="Vergleich">
+          <div class="duel-stage"></div>
+          <div class="duel-picker"></div>
+        </section>
 
-        <div class="stage"></div>
+        <section class="all" aria-labelledby="all-h">
+          <div class="section-head">
+            <h2 id="all-h">Alle Ergebnisse</h2>
+            <p>${ms.length} Bilder zu diesem Prompt. Klick für die volle Ansicht.</p>
+          </div>
+          <div class="grid"></div>
+        </section>
 
         <nav class="pager" aria-label="Weitere Prompts">
           <a href="#/p/${esc(prev.id)}" class="pager-prev"><small>← Vorheriger</small><span>${esc(prev.title)}</span></a>
@@ -213,66 +445,65 @@
         </nav>
       </article>`);
 
-    const stage = el.querySelector('.stage');
-    const pickers = el.querySelector('.pickers');
-
-    const render = () => {
-      stage.replaceChildren(state.mode === 'grid' ? grid(p, ms) : compare(p, state.pair.a, state.pair.b));
-      pickers.hidden = state.mode !== 'compare';
-      el.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-selected', b.dataset.mode === state.mode));
+    const stage = createStage();
+    const picker = createPicker({
+      onPick(mid) { pair = applyPick(pair, mid); commit(); },
+      onSwap() { pair = { a: pair.b, b: pair.a }; commit(); },
+    });
+    const items = slotsOf(p).map((s) => ({ m: s.m, p: s.has ? p : null, refused: s.refused }));
+    const paint = () => {
+      stage.update(p, pair.a, pair.b);
+      picker.update(items, pair.a, pair.b);
+      el.querySelectorAll('.shot').forEach((f) => { f.dataset.on = f.dataset.id === pair.a ? 'a' : f.dataset.id === pair.b ? 'b' : ''; });
     };
+    const commit = () => {
+      state.want = { ...pair };
+      // Auswahl in der Adresse festhalten (teilbar), ohne neu zu laden
+      const hash = `#/p/${p.id}/${pair.a}/${pair.b}`;
+      state.route = hash; history.replaceState(null, '', hash);
+      paint();
+    };
+    el.querySelector('.duel-stage').append(stage.el);
+    el.querySelector('.duel-picker').append(picker.el);
+    fillGrid(el.querySelector('.grid'), p, ms);
+    paint();
+    ms.forEach((m) => preload(p.id, m.id));
 
-    el.querySelector('.seg').addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b) return;
-      state.mode = b.dataset.mode; render();
-    });
-    pickers.addEventListener('change', (e) => {
-      state.pair[e.target.dataset.side] = e.target.value; render();
-    });
     el.querySelector('.copy').addEventListener('click', async (e) => {
       try { await navigator.clipboard.writeText(p.prompt); e.target.textContent = 'Kopiert ✓'; }
       catch { e.target.textContent = 'Nicht möglich'; }
       setTimeout(() => (e.target.textContent = 'Kopieren'), 1800);
     });
-
-    render();
     return el;
   }
 
-  const opts = (ms, sel) => ms.map((m) => `<option value="${m.id}" ${m.id === sel ? 'selected' : ''}>${esc(modelLabel(m))}</option>`).join('');
-
-  function grid(p, ms) {
-    const slots = slotsOf(p);
-    const el = h(`<div class="grid" style="--n:${slots.length}"></div>`);
-    slots.forEach(({ m, has, refused, note }) => {
-      if (!has) {
+  function fillGrid(el, p, ms) {
+    slotsOf(p).forEach(({ m, has: ok, refused, note }) => {
+      if (!ok) {
         el.append(h(`
           <figure class="shot shot--empty" style="--c:${m.color}">
             <div class="shot-btn shot-empty"><span>${refused ? 'Anfrage vom Modell verweigert' : 'Kein Bild vorhanden'}</span></div>
-            <figcaption>
-              <strong>${esc(modelLabel(m))}</strong>
-              <span>${esc(m.maker)}</span>
-            </figcaption>
+            <figcaption><strong>${esc(modelLabel(m))}</strong><span>${esc(m.maker)}</span></figcaption>
           </figure>`));
         return;
       }
-      const idx = ms.indexOf(m);
+      const [w, hh] = dimOf(p.id, m.id);
       const fig = h(`
-        <figure class="shot" style="--c:${m.color}">
+        <figure class="shot" data-id="${m.id}" style="--c:${m.color}">
           <button type="button" class="shot-btn" aria-label="${esc(modelLabel(m))} groß ansehen">
-            <img src="${src(p.id, m.id, true)}" srcset="${src(p.id, m.id, true)} 640w, ${src(p.id, m.id)} 1600w"
-              sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 25vw" alt="${esc(modelLabel(m))}: ${esc(p.title)}" loading="lazy" decoding="async">
+            <img src="${src(p.id, m.id, true)}" srcset="${src(p.id, m.id, true)} 640w, ${src(p.id, m.id)} ${w}w"
+              sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="${esc(modelLabel(m))}: ${esc(p.title)}" loading="lazy" decoding="async">
+            <span class="shot-side"></span>
           </button>
           <figcaption>
             <strong>${esc(modelLabel(m))}</strong>
-            <span>${esc(m.maker)} · ${esc(fmtMonth.format(new Date(m.date)))}</span>
+            <span>${esc(m.maker)} · ${esc(fmtMonth.format(new Date(m.date)))} · ${w / hh > 1.03 ? 'Querformat' : w / hh < 0.97 ? 'Hochformat' : '1:1'}</span>
             ${note ? `<em class="note">ⓘ ${esc(note)}</em>` : ''}
           </figcaption>
         </figure>`);
-      fig.querySelector('button').addEventListener('click', () => openLb(ms.map((x) => ({ p, m: x })), idx));
+      fig.querySelector('button').addEventListener('click', () => openLb(ms.map((x) => ({ p, m: x })), ms.indexOf(m)));
       el.append(fig);
     });
-    return el;
   }
 
   function about() {
@@ -286,13 +517,13 @@
           <li><strong>Gleicher Prompt.</strong> Der ursprüngliche Text aus 2022/2023 wird wortgleich übernommen. Auch Tippfehler und Midjourney-Gewichtungen wie <code>::1</code> bleiben drin.</li>
           <li><strong>Ein Durchgang.</strong> Pro Modell ein Ergebnis. Kein Nachschärfen, kein zweiter Versuch mit besserem Prompt.</li>
           <li><strong>Verweigert bleibt verweigert.</strong> Lehnt ein Modell die Anfrage ab, steht das so in der Übersicht. Es wird nicht umformuliert, bis es klappt.</li>
-          <li><strong>Keine Nachbearbeitung.</strong> Gezeigt wird, was das Modell geliefert hat. Für das Web nur verkleinert und als WebP gespeichert.</li>
+          <li><strong>Keine Nachbearbeitung.</strong> Gezeigt wird, was das Modell geliefert hat. Für das Web nur verkleinert und als WebP gespeichert. Im Schieberegler werden unterschiedliche Formate auf einen gemeinsamen Ausschnitt gebracht, die volle Ansicht zeigt immer das ganze Bild.</li>
         </ol>
         <h2>Modelle</h2>
         <table class="models">
-          <thead><tr><th>Modell</th><th>Anbieter</th><th>Datum</th></tr></thead>
+          <thead><tr><th>Modell</th><th>Anbieter</th><th>Datum</th><th>Bilder</th></tr></thead>
           <tbody>
-            ${data.models.map((m) => `<tr><td><span class="dot" style="--c:${m.color}"></span>${esc(modelLabel(m))}</td><td>${esc(m.maker)}</td><td>${esc(fmtDay.format(new Date(m.date)))}</td></tr>`).join('')}
+            ${data.models.map((m) => `<tr><td><span class="dot" style="--c:${m.color}"></span>${esc(modelLabel(m))}</td><td>${esc(m.maker)}</td><td>${esc(fmtDay.format(new Date(m.date)))}</td><td>${data.prompts.filter((p) => has(p, m.id)).length}</td></tr>`).join('')}
           </tbody>
         </table>
       </article>`);
@@ -302,21 +533,28 @@
     return h(`<div class="empty"><h1>Nicht gefunden</h1><p><a href="#/">Zur Übersicht</a></p></div>`);
   }
 
-  // ---------- lightbox ----------
+  // ---------- Lightbox ----------
   function openLb(list, i) {
-    state.lbList = list; state.lbIndex = i; showLb();
+    state.lbList = list; state.lbIndex = Math.max(0, i); showLb();
     if (!lb.open) lb.showModal();
   }
   function showLb() {
+    const n = state.lbList.length;
     const { p, m } = state.lbList[state.lbIndex];
-    lbImg.src = src(p.id, m.id);
+    const [w, hh] = dimOf(p.id, m.id);
+    // Feste Größe aus den bekannten Abmessungen: nichts springt, wenn das große Bild nachlädt
+    lbImg.parentElement.style.setProperty('--ar', (w / hh).toFixed(4));
+    lbImg.parentElement.style.setProperty('--w', Math.max(w, 640) + 'px');
+    showImage(lbImg, p.id, m.id);
     lbImg.alt = `${modelLabel(m)}: ${p.title}`;
-    lbCap.innerHTML = `<strong style="--c:${m.color}">${esc(modelLabel(m))}</strong> ${esc(m.maker)} · ${esc(fmtMonth.format(new Date(m.date)))} <span>${state.lbIndex + 1} / ${state.lbList.length}</span>`;
+    lbCap.innerHTML = `<strong style="--c:${m.color}">${esc(modelLabel(m))}</strong> ${esc(m.maker)} · ${esc(fmtMonth.format(new Date(m.date)))} <span>${state.lbIndex + 1} / ${n}</span>`;
+    lb.classList.toggle('is-single', n < 2);
+    for (const d of [1, -1]) { const x = state.lbList[(state.lbIndex + d + n) % n]; preload(x.p.id, x.m.id); }
   }
   const stepLb = (d) => { const n = state.lbList.length; state.lbIndex = (state.lbIndex + d + n) % n; showLb(); };
   lb.addEventListener('click', (e) => {
     const a = e.target.closest('[data-lb]')?.dataset.lb;
-    if (a === 'close' || e.target === lb) lb.close();
+    if (a === 'close' || e.target === lb || e.target.classList.contains('lb-figure')) lb.close();
     else if (a === 'prev') stepLb(-1);
     else if (a === 'next') stepLb(1);
   });
@@ -324,6 +562,8 @@
     if (e.key === 'ArrowLeft') stepLb(-1);
     if (e.key === 'ArrowRight') stepLb(1);
   });
+  // Nach dem Schließen nichts stehen lassen, was beim nächsten Öffnen aufblitzen könnte
+  lb.addEventListener('close', () => { lbImg.classList.add('is-loading'); lbImg.removeAttribute('src'); delete lbImg.dataset.want; });
   let tx = null;
   lb.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', (e) => {
@@ -332,30 +572,42 @@
     if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1);
   });
 
-  // ---------- router ----------
+  // ---------- Router ----------
+  const isHome = (hash) => !/^#\/(p\/|about)/.test(hash);
   function route() {
+    const hash = location.hash;
+    if (hash === state.route && view.firstChild) return;
+    if (/^#[\w-]+$/.test(hash) && view.firstChild) return;      // Sprungmarke innerhalb der Seite
     if (lb.open) lb.close();
-    const hash = location.hash.replace(/^#\/?/, '');
-    const [a, b] = hash.split('/');
+    if (isHome(state.route) && view.firstChild) state.homeScroll = scrollY;
+    const toHome = isHome(hash);
+    const [a, b, c, d] = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     let node, title = 'KI-Bildvergleich | mosaik';
-    if (a === 'p' && b) { node = detail(decodeURIComponent(b)); const p = state.data.prompts.find((x) => x.id === b); if (p) title = `${p.title} – KI-Bildvergleich | mosaik`; }
+    if (a === 'p' && b) { node = detail(b, c, d); const p = state.data.prompts.find((x) => x.id === b); if (p) title = `${p.title} – KI-Bildvergleich | mosaik`; }
     else if (a === 'about') { node = about(); title = 'Methode – KI-Bildvergleich | mosaik'; }
     else node = home();
-    document.title = title;
-    view.replaceChildren(node);
-    document.querySelectorAll('.topnav a').forEach((l) => l.toggleAttribute('aria-current', l.getAttribute('href') === '#/' + (a === 'about' ? 'about' : '')));
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const restore = toHome && !isHome(state.route) && state.route !== '';
+    state.route = hash;
+    const swap = () => {
+      document.title = title;
+      view.replaceChildren(node);
+      document.querySelectorAll('.topnav a').forEach((l) => l.toggleAttribute('aria-current', l.getAttribute('href') === '#/' + (a === 'about' ? 'about' : '')));
+      // Zurück zur Übersicht: dorthin, wo man war
+      window.scrollTo({ top: restore ? state.homeScroll : 0, behavior: 'instant' });
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap);
+    else swap();
   }
 
-  fetch('/data/gallery.json', { cache: 'no-cache' })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((data) => {
-      state.data = data;
-      data.models.forEach((m) => state.models.set(m.id, m));
-      window.addEventListener('hashchange', route);
-      route();
-    })
-    .catch((err) => {
-      view.innerHTML = `<div class="empty"><h1>Daten konnten nicht geladen werden</h1><p>${esc(err.message)}</p></div>`;
-    });
+  Promise.all([
+    fetch('/data/gallery.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('/data/dims.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+  ]).then(([data, dims]) => {
+    state.data = data; state.dims = dims;
+    data.models.forEach((m) => state.models.set(m.id, m));
+    window.addEventListener('hashchange', route);
+    route();
+  }).catch((err) => {
+    view.innerHTML = `<div class="empty"><h1>Daten konnten nicht geladen werden</h1><p>${esc(err.message)}</p></div>`;
+  });
 })();
