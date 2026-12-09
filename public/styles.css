@@ -73,13 +73,10 @@ main { flex: 1; position: relative; z-index: 1; outline: none; }
   -webkit-backdrop-filter: saturate(140%) blur(14px);
   border-bottom: 1px solid rgba(255,255,255,.06);
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
-.brand-mark { display: grid; grid-template-columns: repeat(2, 8px); gap: 2px; }
-.brand-mark i { width: 8px; height: 8px; border-radius: 2px; background: var(--violet); }
-.brand-mark i:nth-child(2) { background: #a20fff; } .brand-mark i:nth-child(3) { background: #d018ff; } .brand-mark i:nth-child(4) { background: var(--magenta); box-shadow: 0 0 10px rgba(255,30,255,.7); }
-.brand-name { font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
-.brand-name::after { content: "."; color: var(--magenta); }
+.brand { display: flex; align-items: flex-end; gap: 12px; text-decoration: none; min-width: 0; }
+.brand-logo { display: block; height: 22px; width: auto; flex: none; }
 .brand-sep { color: var(--faint); }
+.brand-sep, .brand-sub { line-height: 1; padding-bottom: 1px; }
 .brand-sub { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .topnav { display: flex; gap: 4px; }
 .topnav a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: var(--radius-btn); font-size: 14px; transition: color .2s, background .2s; }
