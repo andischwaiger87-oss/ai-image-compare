@@ -1,7 +1,16 @@
 {
   "title": "Ein Prompt. Damals und heute.",
-  "intro": "Zwischen 2022 und 2023 habe ich diese Prompts in Midjourney eingegeben, mit V3, V4 und V5. Heute laufen exakt dieselben Texte durch die aktuellen Modelle von Midjourney, OpenAI und Google. Kein Wort geändert, kein Nachbessern.",
+  "intro": "Zwischen 2022 und 2023 habe ich diese Prompts in Midjourney eingegeben, mit V3, V4 und V5. Heute laufen exakt dieselben Texte durch die aktuellen Modelle von Midjourney, OpenAI und Google. Kein Wort geändert, kein Nachbessern. Ältere Modelle wie Midjourney V1 habe ich nachträglich mit denselben Prompts erzeugt und so gekennzeichnet.",
   "models": [
+    {
+      "id": "mj-v1",
+      "name": "Midjourney",
+      "version": "V1",
+      "maker": "Midjourney",
+      "date": "2022-02-01",
+      "color": "#6f6863",
+      "generated": "2026-12-10"
+    },
     {
       "id": "mj-v3",
       "name": "Midjourney",
@@ -32,8 +41,17 @@
       "version": "V8.2",
       "maker": "Midjourney",
       "date": "2026-11-23",
-      "color": "#b07cff",
-      "current": true
+      "color": "#9a6ee0"
+    },
+    {
+      "id": "mj-v9",
+      "name": "Midjourney",
+      "version": "V9",
+      "maker": "Midjourney",
+      "date": "2026-12-10",
+      "color": "#c99bff",
+      "current": true,
+      "note": "Thinking-Modus"
     },
     {
       "id": "chatgpt",
@@ -68,8 +86,10 @@
       "title": "Affe im All",
       "prompt": "Monkey Astronaut in space suit Bananas floating in orbit Surreal planet like a jungle ultra detailed",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -80,8 +100,10 @@
       "title": "Schneemann in der Wüste",
       "prompt": "snowman melts in surreal desert landscape salvador dali style ::1 ultra detailed ::1",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -92,8 +114,10 @@
       "title": "Mädchen und Wolf",
       "prompt": "young cute child girl hugs grey wolf in a fairytale forest ::1 mystic setting ::1 dreamy ::1 soft light ::1 stunning ::1 ultra detailed ::1",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -104,8 +128,10 @@
       "title": "Porträt mit Sonnenbrille",
       "prompt": "Portrait of a confident weirred young glamorous chic with big dark sun glasses ::1 brown skin ::1 ebony ::1 pink dress ::1 style of leonado da vinci ::1 mona lisa ::1",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -116,8 +142,10 @@
       "title": "Jesus mit Smartphone",
       "prompt": "Paining of Jesus with a Smartphone and Headphones, in the style of Peter Paul Rubens",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -128,8 +156,10 @@
       "title": "Das verlorene Kind",
       "prompt": "Painting of a lost child floating in a small wooden boat on the open sea. In the background a huge, extensive landscape that has been destroyed by climate change. Floating icebergs, drought and desert landscape. Polluted water with plastic and oil, brown dead plants, fungi & fungal spores infest the environment. The sky is gray and gloomy with a brilliant dramatic light on the horizon. focus on the child. Very detailed representation, by leonardo da vinci",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -140,20 +170,30 @@
       "title": "Schiff im Treibsand",
       "prompt": "Painting of a huge wooden ship with lots of skinny animals stuck in the quicksand, in the background an drought expansive landscape with a dried up reef, No sail, the sky is gray and gloomy with a brilliant dramatic light on the horizon, focus on the ship, very detailed representation, by leonardo da vinci",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "notes": {
+        "mj-v4": "Midjourney erhielt die ältere Fassung „Painting of Noah's Ark who stucks in the quicksand …“",
+        "mj-v8-2": "Midjourney erhielt die ältere Fassung „Painting of Noah's Ark who stucks in the quicksand …“",
+        "mj-v9": "Midjourney erhielt die ältere Fassung „Painting of Noah's Ark who stucks in the quicksand …“",
+        "mj-v1": "Midjourney erhielt die ältere Fassung „Painting of Noah's Ark who stucks in the quicksand …“"
+      }
     },
     {
       "id": "last-supper",
       "title": "Das Abendmahl der Frauen",
       "prompt": "Painting of a self-confident black girl in the center with twelve women arround her, Last Supper, emotional, Dramatic light focuses on the center, detailed beautiful faces, soft light,  Renaissance, by Leonardo da Vinci",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -164,8 +204,10 @@
       "title": "Das Abendmahl der Roboter",
       "prompt": "Painting of a high tech robot in the center with twelve robots arround, Last Supper, detailed faces, emotional, Dramatic light focuses on the center, soft light, Renaissance, by rembrandt",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -176,8 +218,10 @@
       "title": "Spiralweg ins Polarlicht",
       "prompt": "an enchanted overgrown path to an infinite fibunaci spiral Aurora, hyper detailed transcendent surreal landscape from another realm, Aurorae,  Low Angle, Biomorphic style,",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -188,8 +232,10 @@
       "title": "Das verkehrte Tal",
       "prompt": "masterful painting of a strange enchanted valley with unusual looking vegetation, wonderful dreamlike idyll, mountains tower down from the sky, a big waterfall and small streams run down the mountain, paths into the valley are a labyrinth, upside down world, surreal style, atmospheric Light effects with sunbeams, Painting By salvador dali,",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -200,13 +246,15 @@
       "title": "Alice im Wunderland",
       "prompt": "A very weirred version of alice in wonderland, a girl accidentally ended up in a fantasy realm Wonderland. Wonderland is full of special animals and characters, Cheshire Cat, the White Rabbit, the March Hare, the Mad Hatter, and the Red Queen ,bioluminescent landscape, by Alena Aenami",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
         "gemini",
         "gemini-nb3"
       ],
       "refused": [
-        "chatgpt"
+        "chatgpt",
+        "mj-v9"
       ]
     },
     {
@@ -214,8 +262,10 @@
       "title": "Weltraumoper nach Rembrandt",
       "prompt": "Epic Renaissance painting by rembrandt of a futuristic large space opera with a big wide stage, central perspective constructed monumental interior, a dignified flying woman with divine aura with a very long white dress is flying in the center, in the front the persons on a big wide stage, in the distant background a huge deep space in the style of Raphael's the school of Athens, Three Rensaissance guardsmen protect the woman, warm golden and red colors, focus on the flying woman, Sparks float in the atmosphere, very highly detailed, by rembrandt",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -226,8 +276,10 @@
       "title": "Holzmuster",
       "prompt": "Woman holds wood samples in her hands, natural colors, minimalistic illustration,",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -238,8 +290,10 @@
       "title": "Ronaldo, gealtert",
       "prompt": "Portrait of Christiano Ronaldo aged, Ultra Realistic",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini-nb3"
       ],
@@ -252,8 +306,10 @@
       "title": "Die Pizzawelt",
       "prompt": "a euphoric happy child enters a mysterious access to a stranger world made of tasty pizza, very high details, 4k, disney style",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -264,8 +320,10 @@
       "title": "Der Roboter als Maler",
       "prompt": "A futuristic white robot artist paints a masterful painting, works in a nice modern workshop, minimalistic interior, calm, by peter paul rubens",
       "images": [
+        "mj-v1",
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -278,6 +336,7 @@
       "images": [
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -290,6 +349,7 @@
       "images": [
         "mj-v4",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -302,6 +362,7 @@
       "images": [
         "mj-v3",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -314,6 +375,7 @@
       "images": [
         "mj-v5",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -326,12 +388,14 @@
       "images": [
         "mj-v5",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
       ],
       "notes": {
-        "mj-v8-2": "Mit gekürzter Prompt-Fassung erzeugt"
+        "mj-v8-2": "Mit gekürzter Prompt-Fassung erzeugt",
+        "mj-v9": "Mit gekürzter Prompt-Fassung erzeugt"
       }
     },
     {
@@ -341,6 +405,7 @@
       "images": [
         "mj-v5",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
@@ -353,6 +418,7 @@
       "images": [
         "mj-v5",
         "mj-v8-2",
+        "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"

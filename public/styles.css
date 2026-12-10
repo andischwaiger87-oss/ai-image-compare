@@ -171,6 +171,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-3); paddi
 .rail-item strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .rail-item small { font-size: 11.5px; line-height: 1.35; color: var(--faint); }
 .rail-item small span { display: block; white-space: nowrap; }
+.rail-item small .retro, .shot figcaption .retro { color: var(--accent); }
 .rail-item[data-foreign] .rail-thumb img { opacity: .5; transition: opacity .2s; }
 .rail-item[data-foreign]:hover .rail-thumb img { opacity: 1; }
 .rail-item[data-on="a"], .rail-item[data-on="b"] { background: var(--bg-2); border-color: var(--line); }
@@ -384,6 +385,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-3); paddi
 .models { width: 100%; border-collapse: collapse; font-size: 15px; }
 .models th { text-align: left; font-weight: 400; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--faint); padding: 0 12px 10px 0; border-bottom: 1px solid var(--line); }
 .models td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+.models small.muted { color: var(--faint); font-size: 13px; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 10px; vertical-align: 1px; }
 
 .empty { text-align: center; padding: 120px 0; }
