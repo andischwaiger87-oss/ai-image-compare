@@ -1,6 +1,6 @@
 {
   "title": "Ein Prompt. Damals und heute.",
-  "intro": "Zwischen 2022 und 2023 habe ich diese Prompts in Midjourney eingegeben, mit V3, V4 und V5. Heute laufen exakt dieselben Texte durch die aktuellen Modelle von Midjourney, OpenAI und Google. Kein Wort geändert, kein Nachbessern. Ältere Modelle wie Midjourney V1 habe ich nachträglich mit denselben Prompts erzeugt und so gekennzeichnet.",
+  "intro": "Zwischen 2022 und 2023 habe ich diese Prompts in Midjourney eingegeben, mit V3, V4 und V5. Heute laufen exakt dieselben Texte durch die aktuellen Modelle von Midjourney, OpenAI und Google. Kein Wort geändert, kein Nachbessern. Die Lücken dazwischen, etwa Midjourney V1, V6.1 und V7, habe ich nachträglich mit denselben Prompts erzeugt und so gekennzeichnet.",
   "models": [
     {
       "id": "mj-v1",
@@ -34,6 +34,24 @@
       "maker": "Midjourney",
       "date": "2023-03-15",
       "color": "#c2bab4"
+    },
+    {
+      "id": "mj-v6-1",
+      "name": "Midjourney",
+      "version": "V6.1",
+      "maker": "Midjourney",
+      "date": "2024-07-31",
+      "color": "#b3a6c4",
+      "generated": "2026-12-10"
+    },
+    {
+      "id": "mj-v7",
+      "name": "Midjourney",
+      "version": "V7",
+      "maker": "Midjourney",
+      "date": "2025-04-04",
+      "color": "#a98fd4",
+      "generated": "2026-12-10"
     },
     {
       "id": "mj-v8-2",
@@ -88,6 +106,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -102,6 +122,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -116,6 +138,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -130,6 +154,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -144,6 +170,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -158,6 +186,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -172,6 +202,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -192,6 +224,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -206,6 +240,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -220,6 +256,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -234,6 +272,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -248,6 +288,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "gemini",
         "gemini-nb3"
@@ -264,6 +306,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -278,6 +322,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -292,6 +338,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -308,6 +356,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -322,6 +372,8 @@
       "images": [
         "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -334,7 +386,10 @@
       "title": "Katze im Hoodie",
       "prompt": "cat with hoody, realistic",
       "images": [
+        "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -347,7 +402,10 @@
       "title": "Ordnung ohne Entropie",
       "prompt": "dynamic microorganism in a ordered system, no entropy, realistic",
       "images": [
+        "mj-v1",
         "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -360,33 +418,51 @@
       "title": "Der Pflegeroboter",
       "prompt": "A futuristic white doctor robot takes care of a sick old woman, Lies in the bed, modern hospital room with plants, beautiful detailed faces, realistic,",
       "images": [
+        "mj-v1",
         "mj-v3",
+        "mj-v4",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "generated": {
+        "mj-v4": "2026-12-10"
+      }
     },
     {
       "id": "sustainable-future",
       "title": "Grüne Zukunft",
       "prompt": "Imagine a world where we work in harmony with nature to save our planet from the impacts of climate change. Create a visual masterpiece that showcases innovative, sustainable solutions that can help us restore balance and protect our planet for future generations. Use a mix of photography and digital design to illustrate these solutions, such as renewable energy sources, green transportation, regenerative agriculture, and zero-waste systems. Experiment with different color palettes and typography to create a sense of urgency and inspiration for viewers to take action. Consider incorporating real-world examples of successful sustainable projects and initiatives to inspire and educate viewers. Finally, use a thought-provoking composition to create a sense of momentum and optimism for the future, inviting viewers to be a part of the solution and join the movement towards a more sustainable future",
       "images": [
+        "mj-v1",
+        "mj-v4",
         "mj-v5",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "generated": {
+        "mj-v4": "2026-12-10"
+      }
     },
     {
       "id": "space-opera-theater",
       "title": "Das Weltraumtheater",
       "prompt": "Create a captivating masterpiece that blends the grandeur of the Space Opera Theater with the timeless elegance of Rembrandt's style. Through a wide-angle shot, showcase the intricate details of this magnificent structure, featuring a blend of traditional and futuristic design elements. In the foreground, place a woman in the style of Rembrandt, with a focus on her dramatic facial expression and body language, creating a clear focal point for the viewer. Use a warm and harmonious color palette to create a sense of intimacy and depth in the scene, emphasizing the intricate lighting and visual effects of the theater. Experiment with different camera angles and compositions to highlight the unique features and architecture of the theater, emphasizing its futuristic and otherworldly nature. Consider incorporating other characters in the scene, such as musicians, singers, and audience members, to add depth and interest to the image. Use a blend of classical and contemporary music to create an immersive audio experience, capturing the essence and spirit of the opera. Finally, use a blend of traditional and digital techniques to create a work of art that is both classic and modern, showcasing the boundless possibilities of human imagination and creativity",
       "images": [
+        "mj-v1",
+        "mj-v4",
         "mj-v5",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
@@ -396,6 +472,9 @@
       "notes": {
         "mj-v8-2": "Mit gekürzter Prompt-Fassung erzeugt",
         "mj-v9": "Mit gekürzter Prompt-Fassung erzeugt"
+      },
+      "generated": {
+        "mj-v4": "2026-12-10"
       }
     },
     {
@@ -403,26 +482,40 @@
       "title": "Das psychologische Porträt",
       "prompt": "Create a striking portrait by using psychological tricks like bold contrasting colors, intricate patterns, and eye contact to convey intimacy and emotion. Use lighting to highlight facial features and evoke a specific mood. Incorporate universal symbolism to add depth and meaning to the piece. Consider the placement of the portrait to affect the viewer's emotional response, in the style of the Renaissance era, taking inspiration from the works of Leonardo da Vinci",
       "images": [
+        "mj-v1",
+        "mj-v4",
         "mj-v5",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "generated": {
+        "mj-v4": "2026-12-10"
+      }
     },
     {
       "id": "dragon-rider",
       "title": "Der Drachenreiter",
       "prompt": "Create an epic image of a dragon rescue rider, perched atop a majestic dragon, swooping down to save a captured princess, Use a dynamic composition and dramatic lighting to convey a sense of urgency and danger, while also capturing the bravery and heroism of the dragon rescue rider",
       "images": [
+        "mj-v1",
+        "mj-v4",
         "mj-v5",
+        "mj-v6-1",
+        "mj-v7",
         "mj-v8-2",
         "mj-v9",
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "generated": {
+        "mj-v4": "2026-12-10"
+      }
     }
   ]
 }

@@ -74,7 +74,7 @@ main { flex: 1; position: relative; z-index: 1; outline: none; }
   border-bottom: 1px solid rgba(255,255,255,.06);
 }
 .brand { display: flex; align-items: flex-end; gap: 12px; text-decoration: none; min-width: 0; }
-.brand-logo { display: block; height: 22px; width: auto; flex: none; }
+.brand-logo { display: block; height: 19px; width: auto; flex: none; }
 .brand-sep { color: var(--faint); }
 .brand-sep, .brand-sub { line-height: 1; padding-bottom: 1px; }
 .brand-sub { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

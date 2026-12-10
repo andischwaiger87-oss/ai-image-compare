@@ -39,7 +39,9 @@
   const NOW = new Date().getFullYear();
   const ageOf = (y) => { const n = NOW - y; return n <= 0 ? 'heute' : n === 1 ? 'vor 1 Jahr' : `vor ${n} Jahren`; };
   // Nachträglich erzeugte Bilder: Modell ist alt, das Bild entstand später (Feld "generated" in gallery.json)
-  const retro = (m) => (m.generated ? `nachgeneriert ${fmtShort.format(new Date(m.generated))}` : '');
+  // Gilt fürs ganze Modell (model.generated) oder nur für einzelne Prompts (prompt.generated[modelId])
+  const genDate = (p, m) => (p && (p.generated || {})[m.id]) || m.generated || '';
+  const retro = (p, m) => { const d = genDate(p, m); return d ? `nachgeneriert ${fmtShort.format(new Date(d))}` : ''; };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // Modelle eines Prompts in der Reihenfolge aus gallery.json (chronologisch)
@@ -52,7 +54,7 @@
     .map((m) => ({ m, has: has(p, m.id), refused: (p.refused || []).includes(m.id), note: (p.notes || {})[m.id] }));
 
   // Ältestes Bild eines Prompts (Midjourney V3/V4/V5)
-  const originOf = (p) => modelsOf(p).find((m) => !m.current && !m.generated) || modelsOf(p)[0];
+  const originOf = (p) => modelsOf(p).find((m) => !m.current && !genDate(p, m)) || modelsOf(p)[0];
 
   // Sinnvolles Paar für einen Prompt: gewünschtes Paar, sonst „Ausgangsbild vs. Nachfolger desselben Anbieters“
   function resolvePair(p, wantA, wantB) {
@@ -149,7 +151,7 @@
         const m = ms[i];
         q('.cmp-era b').textContent = year(m);
         q('.cmp-era span').textContent = modelLabel(m);
-        q('.cmp-era em').textContent = [ageOf(year(m)), retro(m)].filter(Boolean).join(' · ');
+        q('.cmp-era em').textContent = [ageOf(year(m)), retro(p, m)].filter(Boolean).join(' · ');
         q('.cmp-era').style.setProperty('--c', m.color);
         q('.cmp-era').classList.remove('is-in'); void q('.cmp-era').offsetWidth; q('.cmp-era').classList.add('is-in');
         q('.cmp-steps').querySelectorAll('li').forEach((li, k) => li.classList.toggle('is-on', k <= i));
@@ -194,7 +196,7 @@
       el.style.setProperty('--ar', same ? Math.max(0.75, Math.min(1.6, ra)).toFixed(4) : 1);
       const shown = Promise.all([showImage(q('.cmp-a'), p.id, a), showImage(q('.cmp-b'), p.id, b)]);
       q('.cmp-a').alt = `${modelLabel(L)}: ${p.title}`; q('.cmp-b').alt = `${modelLabel(R)}: ${p.title}`;
-      const tag = (m) => `<b>${year(m)}</b><span>${esc(modelLabel(m))}<i> · ${ageOf(year(m))}${m.generated ? ' · nachgeneriert' : ''}</i></span>`;
+      const tag = (m) => `<b>${year(m)}</b><span>${esc(modelLabel(m))}<i> · ${ageOf(year(m))}${genDate(p, m) ? ' · nachgeneriert' : ''}</i></span>`;
       q('.cmp-tag--a').innerHTML = tag(L); q('.cmp-tag--a').style.setProperty('--c', L.color);
       q('.cmp-tag--b').innerHTML = tag(R); q('.cmp-tag--b').style.setProperty('--c', R.color);
       range.setAttribute('aria-label', `Vergleich: ${modelLabel(L)} links, ${modelLabel(R)} rechts`);
@@ -291,7 +293,7 @@
                 ? `<img src="${src(p.id, m.id, true)}" alt="" loading="lazy" decoding="async">`
                 : `<em>${refused ? 'verweigert' : 'kein Bild'}</em>`}<span class="rail-badge"></span></span>
               <strong>${esc(shortLabel(m))}</strong>
-              <small><span>${esc(subLabel(m))}</span><span>${esc(fmtShort.format(new Date(m.date)))}</span>${m.generated ? `<span class="retro">${esc(retro(m))}</span>` : ''}</small>
+              <small><span>${esc(subLabel(m))}</span><span>${esc(fmtShort.format(new Date(m.date)))}</span>${genDate(p, m) ? `<span class="retro">${esc(retro(p, m))}</span>` : ''}</small>
             </button>`;
         }
         if (open !== null) html += '</div></div>';
@@ -568,7 +570,7 @@
           <figcaption>
             <strong>${esc(modelLabel(m))}</strong>
             <span>${esc(m.maker)} · ${esc(fmtMonth.format(new Date(m.date)))} · ${w / hh > 1.03 ? 'Querformat' : w / hh < 0.97 ? 'Hochformat' : '1:1'}</span>
-            ${m.generated ? `<em class="note retro">↺ ${esc(retro(m))}</em>` : ''}
+            ${genDate(p, m) ? `<em class="note retro">↺ ${esc(retro(p, m))}</em>` : ''}
             ${note ? `<em class="note">ⓘ ${esc(note)}</em>` : ''}
           </figcaption>
         </figure>`);
@@ -595,7 +597,7 @@
         <table class="models">
           <thead><tr><th>Modell</th><th>Anbieter</th><th>Datum</th><th>Bilder</th></tr></thead>
           <tbody>
-            ${data.models.map((m) => `<tr><td><span class="dot" style="--c:${m.color}"></span>${esc(modelLabel(m))}${m.note ? ` <small class="muted">(${esc(m.note)})</small>` : ''}${m.generated ? ` <small class="muted">(${esc(retro(m))})</small>` : ''}</td><td>${esc(m.maker)}</td><td>${esc(fmtDay.format(new Date(m.date)))}</td><td>${data.prompts.filter((p) => has(p, m.id)).length}</td></tr>`).join('')}
+            ${data.models.map((m) => `<tr><td><span class="dot" style="--c:${m.color}"></span>${esc(modelLabel(m))}${m.note ? ` <small class="muted">(${esc(m.note)})</small>` : ''}${m.generated ? ` <small class="muted">(${esc(retro(null, m))})</small>` : ''}</td><td>${esc(m.maker)}</td><td>${esc(fmtDay.format(new Date(m.date)))}</td><td>${data.prompts.filter((p) => has(p, m.id)).length}</td></tr>`).join('')}
           </tbody>
         </table>
       </article>`);
@@ -619,7 +621,7 @@
     lbImg.parentElement.style.setProperty('--w', Math.max(w, 640) + 'px');
     showImage(lbImg, p.id, m.id);
     lbImg.alt = `${modelLabel(m)}: ${p.title}`;
-    lbCap.innerHTML = `<b>${year(m)}</b><strong style="--c:${m.color}">${esc(modelLabel(m))}</strong> ${esc(fmtMonth.format(new Date(m.date)))} · ${ageOf(year(m))}${m.generated ? ' · ' + esc(retro(m)) : ''} <span>${state.lbIndex + 1} / ${n}</span>`;
+    lbCap.innerHTML = `<b>${year(m)}</b><strong style="--c:${m.color}">${esc(modelLabel(m))}</strong> ${esc(fmtMonth.format(new Date(m.date)))} · ${ageOf(year(m))}${genDate(p, m) ? ' · ' + esc(retro(p, m)) : ''} <span>${state.lbIndex + 1} / ${n}</span>`;
     lb.classList.toggle('is-single', n < 2);
     for (const d of [1, -1]) { const x = state.lbList[(state.lbIndex + d + n) % n]; preload(x.p.id, x.m.id); }
   }
