@@ -28,9 +28,15 @@
     { id: 'compare', label: 'Vergleichsregler', desc: 'Zwei Bilder übereinander, mit Regler zum Wischen.' },
     { id: 'play', label: 'Zeitreise abspielen', desc: 'Alle Modelle eines Prompts nacheinander, automatisch.' },
     { id: 'criteria', label: 'Bewertung im Detail', desc: 'Alle fünf Kriterien statt nur der Gesamtnote.' },
-    { id: 'edit', label: 'Bewertungen bearbeiten', desc: 'Noten korrigieren und als geprüft markieren. Bleibt in diesem Browser, Export als Datei.' },
+    { id: 'edit', owner: true, label: 'Bewertungen bearbeiten', desc: 'Noten korrigieren und als geprüft markieren. Bleibt in diesem Browser, Export als Datei.' },
+    { id: 'feedback', owner: true, label: 'Feedback an Claude', desc: 'Notizen zu Bildern, Noten oder Design sammeln und gesammelt in den Chat kopieren.' },
   ];
   let feat = store.get('features', {});
+  // Andi-Modus: Bearbeiten und Feedback sind nur sichtbar, wenn die Seite einmal mit #/andi geöffnet wurde.
+  // Kein Schutz im technischen Sinn, nur ausgeblendet. Notizen und Korrekturen verlassen den Browser nie.
+  let owner = store.get('owner', false);
+  const dropOwnerFeatures = () => FEATURES.filter((f) => f.owner).forEach((f) => delete feat[f.id]);
+  if (!owner) dropOwnerFeatures();
   let edits = store.get('edits', {});      // { pid: { mid: { t,v,i,a,q,note } } }
   let checked = store.get('checked', {});  // { pid: true }
 
@@ -331,6 +337,7 @@
       showImage(img, p.id, mid);
       img.alt = `${modelLabel(m)}: ${p.title}`;
       q('.v-tag').innerHTML = tagHtml(m) + (genDate(p, m) ? ' <i>nachgeneriert</i>' : '');
+      state.ctx = { label: `${p.title} · ${modelLabel(m)}`, hash: `#/p/${p.id}/${mid}` };
       q('.v-best').hidden = !win.includes(mid);
       strip.querySelectorAll('.mdl').forEach((b) => b.setAttribute('aria-selected', b.dataset.id === mid));
       const first = !strip.dataset.ready; strip.dataset.ready = 1;
@@ -591,28 +598,94 @@
 
   // ---------- Funktionen (Einstellungen) ----------
   function paintSheet() {
-    sheet.querySelector('.sheet-list').innerHTML = FEATURES.map((f) => `
+    sheet.querySelector('.sheet-list').innerHTML = FEATURES.filter((f) => owner || !f.owner).map((f) => `
       <label class="toggle">
         <span><b>${f.label}</b><small>${f.desc}</small></span>
         <input type="checkbox" data-f="${f.id}" ${feat[f.id] ? 'checked' : ''}><i aria-hidden="true"></i>
       </label>`).join('');
     const n = Object.keys(edits).reduce((s, k) => s + Object.keys(edits[k]).length, 0) + Object.keys(checked).length;
     sheet.querySelector('.sheet-foot').hidden = !feat.edit;
+    sheet.querySelector('.sheet-owner').hidden = !owner;
     sheet.querySelector('.sheet-count').textContent = n ? `${n} lokale Änderungen` : 'Keine lokalen Änderungen';
   }
   document.querySelector('[data-features]').addEventListener('click', () => { paintSheet(); sheet.showModal(); });
   sheet.addEventListener('change', (e) => {
     const f = e.target.dataset.f; if (!f) return;
-    feat[f] = e.target.checked; store.set('features', feat); paintSheet(); rerender();
+    feat[f] = e.target.checked; store.set('features', feat); paintSheet(); fbSync(); rerender();
   });
   sheet.addEventListener('click', (e) => {
     if (e.target === sheet || e.target.closest('[data-close]')) sheet.close();
     if (e.target.closest('[data-export]')) exportRatings();
+    if (e.target.closest('[data-owner-off]')) {
+      owner = false; store.set('owner', false); dropOwnerFeatures(); store.set('features', feat);
+      fbSync(); paintSheet(); rerender(); return;
+    }
     if (e.target.closest('[data-discard]')) {
       if (!confirm('Alle lokalen Korrekturen in diesem Browser verwerfen?')) return;
       edits = {}; checked = {}; saveEdits(); paintSheet(); rerender();
     }
   });
+  // ---------- Feedback an Claude ----------
+  const fbDlg = document.getElementById('fb');
+  const FB_TYPES = ['Bewertung', 'Bild', 'Design', 'Sonstiges'];
+  let notes = store.get('feedback', []);   // [{ type, ctx, hash, text, at }]
+  let fbType = 'Bewertung';
+  const fbSync = () => document.body.classList.toggle('has-fb', !!feat.feedback);
+  function paintFb() {
+    const ctx = state.ctx || { label: 'Allgemein', hash: '#/' };
+    fbDlg.querySelector('.fb-ctx').textContent = ctx.label;
+    fbDlg.querySelector('.fb-types').innerHTML = FB_TYPES.map((t) => `<button type="button" class="pill${t === fbType ? ' is-on' : ''}" data-type="${t}" aria-pressed="${t === fbType}">${t}</button>`).join('');
+    const ed = Object.values(edits).reduce((n, o) => n + Object.keys(o).length, 0);
+    fbDlg.querySelector('.fb-list').innerHTML = notes.length
+      ? notes.map((n, i) => `<li><span><small>${esc(n.type)} · ${esc(n.ctx)}</small>${esc(n.text)}</span><button type="button" class="fb-del" data-del="${i}" aria-label="Notiz löschen">×</button></li>`).join('')
+      : '<li class="muted">Noch keine Notizen.</li>';
+    fbDlg.querySelector('.fb-count').textContent = `${notes.length} ${notes.length === 1 ? 'Notiz' : 'Notizen'}${ed ? ` · ${ed} ${ed === 1 ? 'geänderte Note kommt' : 'geänderte Noten kommen'} mit` : ''}`;
+    fbDlg.querySelector('[data-copy]').disabled = !notes.length && !ed;
+  }
+  function fbText() {
+    const out = [`Feedback KI-Bildvergleich, ${fmtDay.format(new Date())}`, ''];
+    notes.forEach((n, i) => out.push(`${i + 1}. [${n.type}] ${n.ctx} (${n.hash})`, `   ${n.text.replace(/\n/g, '\n   ')}`));
+    const ch = [];
+    for (const [pid, o] of Object.entries(edits)) {
+      const p = state.data.prompts.find((x) => x.id === pid);
+      for (const [mid, r] of Object.entries(o)) {
+        const b = (state.base[pid] || {})[mid] || {};
+        const diff = K.filter((k) => b[k] !== r[k]).map((k) => `${CRIT[k]} ${b[k] ?? '–'}→${r[k]}`);
+        if (r.note !== (b.note || '')) diff.push(`Begründung: „${r.note}“`);
+        if (diff.length) ch.push(`- ${p ? p.title : pid} · ${modelLabel(state.models.get(mid) || { name: mid })}: ${diff.join(', ')}`);
+      }
+    }
+    if (ch.length) out.push('', 'Geänderte Noten:', ...ch);
+    const ok = Object.keys(checked);
+    if (ok.length) out.push('', `Als geprüft markiert: ${ok.join(', ')}`);
+    return out.join('\n');
+  }
+  document.querySelector('[data-fb-open]').addEventListener('click', () => { paintFb(); fbDlg.showModal(); fbDlg.querySelector('textarea').focus(); });
+  fbDlg.addEventListener('click', async (e) => {
+    if (e.target === fbDlg || e.target.closest('[data-close]')) return fbDlg.close();
+    const t = e.target.closest('[data-type]'); if (t) { fbType = t.dataset.type; return paintFb(); }
+    const d = e.target.closest('[data-del]'); if (d) { notes.splice(+d.dataset.del, 1); store.set('feedback', notes); return paintFb(); }
+    if (e.target.closest('[data-add]')) {
+      const ta = fbDlg.querySelector('textarea'), text = ta.value.trim(); if (!text) return ta.focus();
+      const ctx = state.ctx || { label: 'Allgemein', hash: '#/' };
+      notes.push({ type: fbType, ctx: ctx.label, hash: ctx.hash, text, at: new Date().toISOString() });
+      store.set('feedback', notes); ta.value = ''; paintFb();
+      const b = e.target.closest('[data-add]'); b.textContent = 'Gespeichert ✓'; setTimeout(() => (b.textContent = 'Hinzufügen'), 1400);
+    }
+    const c = e.target.closest('[data-copy]');
+    if (c) {
+      try { await navigator.clipboard.writeText(fbText()); c.textContent = 'Kopiert ✓ – jetzt im Chat einfügen'; }
+      catch { c.textContent = 'Kopieren nicht möglich'; }
+      setTimeout(() => (c.textContent = 'Alles kopieren'), 2600);
+    }
+    if (e.target.closest('[data-clear]')) {
+      if (!notes.length || !confirm('Alle Notizen löschen?')) return;
+      notes = []; store.set('feedback', notes); paintFb();
+    }
+  });
+  fbDlg.querySelector('textarea').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) fbDlg.querySelector('[data-add]').click(); });
+  fbSync();
+
   const rerender = () => { const y = scrollY; state.route = ''; route(); scrollTo({ top: y, behavior: 'instant' }); };
 
   // ---------- Lightbox ----------
@@ -655,14 +728,21 @@
     if (state.route) state.scroll[pageKey(state.route)] = scrollY;
     const [a, b, c, d] = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     let node, title = 'KI-Bildvergleich | mosaik', nav = '';
+    state.ctx = null;
     if (a === 'p' && b) {
       node = d ? detail(b, c, d) : detail(b, null, c);
       const p = state.data.prompts.find((x) => x.id === b);
       if (p) { title = `${p.title} – KI-Bildvergleich | mosaik`; nav = '#/'; }
     } else if (a === 'rangliste') { node = ranks(b === 'zeitreise' ? 'time' : 'test'); title = 'Rangliste – KI-Bildvergleich | mosaik'; nav = '#/rangliste'; }
+    else if (a === 'andi') {
+      owner = true; store.set('owner', true); feat.feedback = true; store.set('features', feat); fbSync();
+      history.replaceState(null, '', '#/'); state.route = ''; route();
+      paintSheet(); sheet.showModal(); return;
+    }
     else if (a === 'methode' || a === 'about') { node = about(); title = 'Methode – KI-Bildvergleich | mosaik'; nav = '#/methode'; }
     else if (a === 'disziplinen') { node = home('test'); nav = '#/'; }
     else { node = home('time'); nav = '#/'; }
+    if (!state.ctx) state.ctx = { label: { rangliste: 'Rangliste', methode: 'Methode', about: 'Methode', disziplinen: 'Übersicht Disziplinen' }[a] || (a === 'p' ? 'Prompt' : 'Übersicht Zeitreise'), hash };
     const prevKey = state.route ? pageKey(state.route) : '';
     const key = pageKey(hash);
     const sameList = ['home', 'disziplinen'].includes(prevKey) && ['home', 'disziplinen'].includes(key);

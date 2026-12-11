@@ -62,6 +62,27 @@
         <button type="button" class="pill" data-export>Bewertungen exportieren</button>
         <button type="button" class="link" data-discard>Lokale Änderungen verwerfen</button>
       </div>
+      <p class="sheet-owner" hidden>Andi-Modus aktiv. Notizen und Korrekturen bleiben nur in diesem Browser. <button type="button" class="link" data-owner-off>Beenden</button></p>
+    </div>
+  </dialog>
+
+  <button type="button" class="fb-fab" data-fb-open>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v9H8l-4 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    Feedback
+  </button>
+  <dialog id="fb" class="sheet" aria-labelledby="fb-h">
+    <div class="sheet-body">
+      <header class="sheet-head"><h2 id="fb-h">Feedback an Claude</h2><button type="button" class="link" data-close>Fertig</button></header>
+      <p class="sheet-intro">Bezug: <b class="fb-ctx"></b></p>
+      <div class="fb-types"></div>
+      <textarea rows="4" placeholder="Was fällt dir auf? Note zu hoch, Bild falsch zugeordnet, Design-Wunsch …" aria-label="Feedback"></textarea>
+      <div class="fb-row"><button type="button" class="pill is-on" data-add>Hinzufügen</button></div>
+      <ol class="fb-list"></ol>
+      <div class="sheet-foot fb-foot">
+        <p class="sheet-count fb-count"></p>
+        <button type="button" class="pill" data-copy>Alles kopieren</button>
+        <button type="button" class="link" data-clear>Liste leeren</button>
+      </div>
     </div>
   </dialog>
 
