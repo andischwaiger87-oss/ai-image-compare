@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ein Prompt. Drei Jahre. – KI-Bildvergleich | mosaik</title>
-  <meta name="description" content="Derselbe Prompt in Midjourney V4 (2023), Midjourney V8.2, ChatGPT und Gemini. Ein Vergleich, wie sich KI-Bildgenerierung entwickelt hat.">
+  <title>KI-Bildvergleich | mosaik</title>
+  <meta name="description" content="Ein Prompt. Damals und heute. Derselbe Text in Midjourney V1 bis V9, ChatGPT und Gemini, bewertet nach fünf Kriterien.">
   <meta name="theme-color" content="#111518">
-  <meta property="og:title" content="Ein Prompt. Drei Jahre. – KI-Bildvergleich">
-  <meta property="og:description" content="Midjourney V4 aus 2023 gegen die Modelle von heute. Gleicher Prompt, kein Wort geändert.">
+  <meta property="og:title" content="Ein Prompt. Damals und heute. – KI-Bildvergleich">
+  <meta property="og:description" content="Derselbe Prompt, Jahre auseinander. Midjourney V1 bis V9, ChatGPT und Gemini im Vergleich.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="/images/monkey-astronaut/mj-v8-2.webp">
   <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,9 +25,13 @@
       <span class="brand-sub">KI-Bildvergleich</span>
     </a>
     <nav class="topnav" aria-label="Navigation">
-      <a href="#/">Übersicht</a>
-      <a href="#/about">Methode</a>
+      <a href="#/">Bilder</a>
+      <a href="#/rangliste">Rangliste</a>
+      <a href="#/methode">Methode</a>
     </nav>
+    <button type="button" class="features-btn" data-features aria-label="Funktionen" title="Funktionen">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h9M16 6h1M3 14h1M8 14h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
   </header>
 
   <main id="main" tabindex="-1">
@@ -35,7 +39,7 @@
   </main>
 
   <footer class="foot">
-    <p>Alle Bilder mit unverändertem Prompt erzeugt. Keine Nachbearbeitung.</p>
+    <p>Gleicher Prompt, keine Nachbearbeitung.</p>
     <p><a href="https://mosaik-design.at" rel="noopener">mosaik</a> · Unken, Salzburg</p>
   </footer>
 
@@ -47,6 +51,19 @@
     <button class="lb-btn lb-close" data-lb="close" aria-label="Schließen">×</button>
     <button class="lb-btn lb-prev" data-lb="prev" aria-label="Vorheriges Bild">‹</button>
     <button class="lb-btn lb-next" data-lb="next" aria-label="Nächstes Bild">›</button>
+  </dialog>
+
+  <dialog id="features" class="sheet" aria-labelledby="features-h">
+    <div class="sheet-body">
+      <header class="sheet-head"><h2 id="features-h">Funktionen</h2><button type="button" class="link" data-close>Fertig</button></header>
+      <p class="sheet-intro">Zusätzliche Werkzeuge. Standardmäßig aus, damit die Ansicht einfach bleibt.</p>
+      <div class="sheet-list"></div>
+      <div class="sheet-foot" hidden>
+        <p class="sheet-count"></p>
+        <button type="button" class="pill" data-export>Bewertungen exportieren</button>
+        <button type="button" class="link" data-discard>Lokale Änderungen verwerfen</button>
+      </div>
+    </div>
   </dialog>
 
   <noscript><p class="noscript">Diese Seite braucht JavaScript.</p></noscript>

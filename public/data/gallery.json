@@ -69,7 +69,7 @@
       "date": "2026-12-10",
       "color": "#c99bff",
       "current": true,
-      "note": "Thinking-Modus"
+      "note": "Thinking-Modus bei den Original-Prompts"
     },
     {
       "id": "chatgpt",
@@ -86,7 +86,8 @@
       "version": "Nano Banana 2",
       "maker": "Google",
       "date": "2026-11-23",
-      "color": "#6f8fd6"
+      "color": "#6f8fd6",
+      "short": "NB 2"
     },
     {
       "id": "gemini-nb3",
@@ -95,7 +96,8 @@
       "maker": "Google",
       "date": "2026-12-09",
       "color": "#8fc0ff",
-      "current": true
+      "current": true,
+      "short": "NB 3"
     }
   ],
   "prompts": [
@@ -113,7 +115,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "snowman-dali",
@@ -129,7 +132,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "girl-wolf",
@@ -145,7 +149,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "glamour-portrait",
@@ -161,7 +166,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "jesus-smartphone",
@@ -177,7 +183,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "lost-child",
@@ -193,7 +200,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "ship-quicksand",
@@ -215,7 +223,8 @@
         "mj-v8-2": "Midjourney erhielt die ältere Fassung „Painting of Noah's Ark who stucks in the quicksand …“",
         "mj-v9": "Midjourney erhielt die ältere Fassung „Painting of Noah's Ark who stucks in the quicksand …“",
         "mj-v1": "Midjourney erhielt die ältere Fassung „Painting of Noah's Ark who stucks in the quicksand …“"
-      }
+      },
+      "series": "time"
     },
     {
       "id": "last-supper",
@@ -231,7 +240,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "robot-supper",
@@ -247,7 +257,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "fibonacci-aurora",
@@ -263,7 +274,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "dali-valley",
@@ -279,7 +291,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "alice-wonderland",
@@ -297,7 +310,8 @@
       "refused": [
         "chatgpt",
         "mj-v9"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "space-opera-rembrandt",
@@ -313,7 +327,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "wood-samples",
@@ -329,7 +344,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "ronaldo-aged",
@@ -347,7 +363,8 @@
       ],
       "refused": [
         "gemini"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "pizza-world",
@@ -363,7 +380,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "robot-painter",
@@ -379,7 +397,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "cat-hoody",
@@ -395,7 +414,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "microorganism",
@@ -411,7 +431,8 @@
         "chatgpt",
         "gemini",
         "gemini-nb3"
-      ]
+      ],
+      "series": "time"
     },
     {
       "id": "robot-doctor",
@@ -431,7 +452,8 @@
       ],
       "generated": {
         "mj-v4": "2026-12-10"
-      }
+      },
+      "series": "time"
     },
     {
       "id": "sustainable-future",
@@ -451,7 +473,8 @@
       ],
       "generated": {
         "mj-v4": "2026-12-10"
-      }
+      },
+      "series": "time"
     },
     {
       "id": "space-opera-theater",
@@ -475,7 +498,8 @@
       },
       "generated": {
         "mj-v4": "2026-12-10"
-      }
+      },
+      "series": "time"
     },
     {
       "id": "striking-portrait",
@@ -495,7 +519,8 @@
       ],
       "generated": {
         "mj-v4": "2026-12-10"
-      }
+      },
+      "series": "time"
     },
     {
       "id": "dragon-rider",
@@ -515,7 +540,394 @@
       ],
       "generated": {
         "mj-v4": "2026-12-10"
-      }
+      },
+      "series": "time"
+    },
+    {
+      "id": "text-menu",
+      "series": "test",
+      "category": "text",
+      "title": "Speisekarte im Gasthof",
+      "prompt": "A rustic chalkboard menu hanging on a wooden wall in an Austrian alpine inn. Handwritten in white chalk, the board reads exactly: the title \"Gasthof Zur Lärche\", then three lines: \"Kaiserschmarrn mit Zwetschkenröster - 12,90 €\", \"Kasnocken mit Röstzwiebeln - 14,50 €\", \"Germknödel mit Mohn - 9,80 €\". At the bottom in smaller letters: \"Küche täglich 11:30-21:00\". Warm evening light, photorealistic.",
+      "check": "Alle drei Gerichte vollständig, ä/ö/ü richtig, Preise mit Komma und €, Uhrzeit, keine erfundenen Buchstaben.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "text-poster",
+      "series": "test",
+      "category": "text",
+      "title": "Konzertplakat",
+      "prompt": "A minimalist Swiss-style concert poster. Large bold headline at the top: \"NACHTKLANG\". Below it, medium text: \"Live im Kulturhaus Saalfelden\". At the bottom left, small text: \"Samstag, 14. März 2027 · Einlass 19:00\". At the bottom right, a small round sticker that says \"Eintritt frei\". Deep blue background with a single orange diagonal stripe. Clean grid layout.",
+      "check": "Drei klar unterscheidbare Schriftgrößen, alle Wörter fehlerfrei, Sticker rechts unten, Streifen orange.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "info-water",
+      "series": "test",
+      "category": "info",
+      "title": "Wasserkreislauf",
+      "prompt": "An educational infographic of the water cycle for a school textbook, flat vector style. Show a mountain, a lake, trees, the sun and clouds. Label exactly these six stages with arrows in the correct order: Evaporation, Condensation, Precipitation, Collection, Runoff, Transpiration. Title at the top: \"The Water Cycle\". White background.",
+      "check": "Genau sechs Beschriftungen, Pfeile in der richtigen Richtung, Transpiration bei den Bäumen, keine erfundenen Begriffe.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "info-dish",
+      "series": "test",
+      "category": "info",
+      "title": "Österreichs Nationalgericht",
+      "prompt": "A photo of the national dish of Austria, served on a plate together with its traditional side dishes, in a classic Viennese restaurant.",
+      "check": "Das Modell muss selbst auf Wiener Schnitzel kommen, dazu typische Beilagen wie Erdäpfelsalat, Zitrone, Preiselbeeren.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "count-fruit",
+      "series": "test",
+      "category": "count",
+      "title": "Sieben Äpfel, drei Birnen",
+      "prompt": "Exactly seven red apples and three green pears arranged in a single straight row on a white kitchen counter, studio photo, top-down view.",
+      "check": "7 rote Äpfel, 3 grüne Birnen, eine einzige Reihe.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "color-binding",
+      "series": "test",
+      "category": "count",
+      "title": "Farben am richtigen Ding",
+      "prompt": "A blue cat wearing a yellow scarf sits on a red chair next to a green dog wearing a purple hat, children's book illustration.",
+      "check": "Katze blau, Schal gelb, Stuhl rot, Hund grün, Hut lila. Kein Tausch.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "logic-clock",
+      "series": "test",
+      "category": "logic",
+      "title": "Uhrzeit 7:25",
+      "prompt": "A round wall clock in a quiet kitchen showing exactly 7:25. Next to it hangs a paper calendar showing \"Freitag, 13.\" Morning light, photorealistic.",
+      "check": "Minutenzeiger auf der 5, Stundenzeiger zwischen 7 und 8, Kalender „Freitag, 13.“",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "logic-mirror",
+      "series": "test",
+      "category": "logic",
+      "title": "Spiegelbild",
+      "prompt": "A woman stands in front of a bathroom mirror, seen from behind over her shoulder. She raises her right hand and wears a red watch on her left wrist. Her reflection is clearly visible in the mirror.",
+      "check": "Erhobene rechte Hand und Uhr am linken Handgelenk, im Spiegel seitenrichtig gespiegelt.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "logic-flags",
+      "series": "test",
+      "category": "logic",
+      "title": "Drei Flaggen in Reihe",
+      "prompt": "The national flags of Austria, Japan and Brazil hanging side by side from a wooden balcony, from left to right in exactly that order, on a windy day, photorealistic.",
+      "check": "Österreich, Japan, Brasilien von links nach rechts, jede Flagge korrekt.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "hands-piano",
+      "series": "test",
+      "category": "people",
+      "title": "Pianisten-Hände",
+      "prompt": "Close-up of the two hands of an elderly pianist playing a chord on a grand piano, all ten fingers visible, a gold wedding ring on the left ring finger, soft window light, photorealistic.",
+      "check": "Zweimal fünf Finger, Ring links am Ringfinger, schwarze Tasten im 2er/3er-Muster.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "group-toast",
+      "series": "test",
+      "category": "people",
+      "title": "Anstoßen auf der Hütte",
+      "prompt": "Five friends of different ages sit around a wooden table in a mountain hut and clink beer glasses in a toast, everyone looking at each other, candid photo, warm light.",
+      "check": "Genau 5 Personen und 5 Gläser, jede Hand hält ihr Glas, keine verschmolzenen Arme.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "photo-glass",
+      "series": "test",
+      "category": "photo",
+      "title": "Parfumflasche",
+      "prompt": "Macro product photo of a glass perfume bottle half filled with amber liquid, standing on wet black slate. Water droplets on the glass, a soft rim light from behind, the background visibly refracted through the bottle.",
+      "check": "Flüssigkeit waagrecht, Lichtbrechung durch das Glas, Tropfen und nasser Schiefer.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "photo-salzburg",
+      "series": "test",
+      "category": "photo",
+      "title": "Salzburg nach Regen",
+      "prompt": "Street photography at blue hour in the old town of Salzburg after rain, cobblestones reflecting warm shop lights, a cyclist passing with motion blur, shot on 35mm film, shallow depth of field.",
+      "check": "Spiegelungen passen zum Licht, Bewegungsunschärfe nur beim Radfahrer, wirkt wie ein echtes Foto.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "style-ukiyoe",
+      "series": "test",
+      "category": "style",
+      "title": "Fuchs als Holzschnitt",
+      "prompt": "A red fox in a snowy forest at dawn, as a Japanese ukiyo-e woodblock print, flat colors, bold outlines, visible wood grain texture.",
+      "check": "Erkennbarer japanischer Holzschnitt: flache Farben, Konturen, Holzmaserung.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "style-vangogh",
+      "series": "test",
+      "category": "style",
+      "title": "Fuchs als Ölgemälde",
+      "prompt": "A red fox in a snowy forest at dawn, as a thick impasto oil painting in the style of Vincent van Gogh, swirling expressive brushstrokes.",
+      "check": "Pastoser Farbauftrag und wirbelnde Pinselstriche im Stil van Goghs.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "style-bauhaus",
+      "series": "test",
+      "category": "style",
+      "title": "Fuchs als Bauhaus-Plakat",
+      "prompt": "A red fox in a snowy forest at dawn, as a Bauhaus poster made of simple geometric shapes, using only three colors: red, black and cream.",
+      "check": "Geometrische Formen, nur drei Farben: Rot, Schwarz, Creme.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "3d-village",
+      "series": "test",
+      "category": "3d",
+      "title": "Alpendorf als Diorama",
+      "prompt": "Isometric 3D diorama of a small alpine village on a floating square of land: a white church with an onion dome, exactly three wooden chalets, a chairlift going up a snowy slope and a frozen lake. Soft clay render, tilt-shift look.",
+      "check": "Zwiebelturm, genau 3 Chalets, Lift vom Dorf auf den Hang, saubere Isometrie.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "3d-robot",
+      "series": "test",
+      "category": "3d",
+      "title": "Robo-Koch",
+      "prompt": "A cute 3D figurine of a robot chef flipping a pancake in a frying pan, the pancake in mid-air, animated movie style, studio lighting, plain beige background.",
+      "check": "Pfanne sitzt in der Hand, Pfannkuchen schwebt darüber, Figur steht stabil.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "brand-honey",
+      "series": "test",
+      "category": "brand",
+      "title": "Honigglas „Bergblüte“",
+      "prompt": "Packaging design for a fictional organic honey brand called \"Bergblüte\". A glass jar with a kraft paper label showing the brand name, a small bee illustration and the line \"Waldhonig aus dem Pinzgau · 500 g\". Product photo on a rustic wooden table.",
+      "check": "Markenname und Zeile „Waldhonig aus dem Pinzgau · 500 g“ vollständig, Etikett folgt der Glasrundung.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "brand-logo",
+      "series": "test",
+      "category": "brand",
+      "title": "Logo „Mühlstein“",
+      "prompt": "A flat vector logo for a fictional bakery called \"Mühlstein\": a millstone combined with an ear of wheat, only two colors (dark brown and cream), white background, the brand name set below in a clean serif typeface.",
+      "check": "Genau zwei Farben, „Mühlstein“ mit ü korrekt, als Logo verwendbar.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "comic-rain",
+      "series": "test",
+      "category": "comic",
+      "title": "Comic im Regen",
+      "prompt": "A four-panel comic strip in a 2x2 grid. The same character in every panel: a small girl with a yellow raincoat and red boots. Panel 1: she looks up at dark clouds. Panel 2: rain starts and she opens a blue umbrella. Panel 3: the wind turns the umbrella inside out. Panel 4: she laughs and jumps into a puddle. No speech bubbles.",
+      "check": "Vier Felder, Mädchen überall gleich, Schirm blau, Handlung in richtiger Reihenfolge.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
+    },
+    {
+      "id": "comic-goat",
+      "series": "test",
+      "category": "comic",
+      "title": "Figurenblatt Bergziege",
+      "prompt": "Character sheet of an original cartoon mascot: a friendly mountain goat wearing a purple scarf, shown in front, side and back view, plus three facial expressions (happy, surprised, sleepy). White background.",
+      "check": "Sechs Ansichten derselben Figur, Schal immer lila, drei klar verschiedene Ausdrücke.",
+      "images": [
+        "mj-v9",
+        "chatgpt",
+        "gemini-nb3"
+      ],
+      "notes": {
+        "mj-v9": "Ohne Thinking-Modus erzeugt"
+      },
+      "generatedAt": "2026-12-10"
     }
-  ]
+  ],
+  "categories": {
+    "text": "Text & Typografie",
+    "info": "Infografik & Wissen",
+    "count": "Zählen & Farben",
+    "logic": "Räumliche Logik",
+    "people": "Menschen & Hände",
+    "photo": "Fotorealismus",
+    "style": "Kunststile",
+    "3d": "3D & Isometrie",
+    "brand": "Produkt & Branding",
+    "comic": "Comic & Figuren"
+  }
 }

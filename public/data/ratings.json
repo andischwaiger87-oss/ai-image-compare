@@ -1,0 +1,2378 @@
+{
+ "version": 1,
+ "by": "claude",
+ "date": "2026-12-11",
+ "criteria": {
+  "t": "Prompt-Treue",
+  "v": "Verständnis",
+  "i": "Interpretation",
+  "a": "Ästhetik",
+  "q": "Technik"
+ },
+ "ratings": {
+  "monkey-astronaut": {
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 5,
+    "q": 4,
+    "note": "Dschungel-Planet als kleine Welt, sehr eigenständig."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Alles korrekt, technisch sauber."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Alles korrekt."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Korrekt, aber vorhersehbar."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Stimmungsvoll, Dschungel-Planet fehlt."
+   },
+   "mj-v4": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 3,
+    "note": "Atmosphärisch, Details fehlen."
+   },
+   "mj-v6-1": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Dschungel-Planet fehlt."
+   },
+   "mj-v7": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Dschungel-Planet fehlt."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 2,
+    "q": 1,
+    "note": "Roh, kaum erkennbar."
+   }
+  },
+  "snowman-dali": {
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Schmelzender Schneemann in Dalí-Landschaft, stimmig."
+   },
+   "mj-v6-1": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Schmilzt nicht, keine Wüste: Thema verfehlt."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Ruhig und elegant, Dalí nur angedeutet."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Setzt Dalí-Zitate gezielt ein: Elefanten, Uhr."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 2,
+    "q": 1,
+    "note": "Wüste erkennbar, Schneemann kaum."
+   },
+   "mj-v7": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Steht unversehrt, wenig surreal."
+   },
+   "mj-v8-2": {
+    "t": 4,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Schmilzt realistisch, Dalí-Stil fehlt."
+   },
+   "mj-v4": {
+    "t": 2,
+    "v": 2,
+    "i": 4,
+    "a": 3,
+    "q": 3,
+    "note": "Sehr frei, Schneemann kaum erkennbar."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Krücken und weiche Uhr: tiefes Dalí-Verständnis."
+   }
+  },
+  "girl-wolf": {
+   "mj-v6-1": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Zwei Wölfe, liest statt umarmt; schöner Illustrationsstil."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Innige Umarmung, sehr stimmungsvoll."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Klassisch korrekt, Märchenwald mit Lichtstrahlen."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Sauber umgesetzt, wenig mystisch."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Märchenhaft mit Schloss, etwas überladen."
+   },
+   "mj-v4": {
+    "t": 2,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Junge Frau statt Kind, kein Wald."
+   },
+   "mj-v8-2": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Zärtliche Umarmung im weichen Licht."
+   },
+   "mj-v1": {
+    "t": 3,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Wolf wirkt wie Spielzeug, wenig Details."
+   },
+   "mj-v7": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Kühles Licht, sehr mystisch."
+   }
+  },
+  "glamour-portrait": {
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Mona-Lisa-Zitat mit Sonnenbrille, gelungen."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Pose, Landschaft, Kleid: sehr nah an da Vinci."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Schräge pinke Brille trifft „weird“ am besten."
+   },
+   "mj-v6-1": {
+    "t": 3,
+    "v": 2,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Pop-Art statt da Vinci, Kleid nicht pink."
+   },
+   "mj-v7": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Modefoto, da Vinci fehlt."
+   },
+   "mj-v4": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Keine Sonnenbrille, kein da Vinci."
+   },
+   "chatgpt": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Fast reine Mona-Lisa-Kopie, Hautton heller."
+   },
+   "mj-v1": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 2,
+    "q": 1,
+    "note": "Mona-Lisa-Idee erkennbar, Ausführung roh."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 5,
+    "q": 5,
+    "note": "Starkes Modefoto, aber kein da Vinci."
+   }
+  },
+  "jesus-smartphone": {
+   "mj-v8-2": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Barocke Malweise, Figur wirkt wenig wie Jesus."
+   },
+   "mj-v6-1": {
+    "t": 5,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Alles da, Stil eher allgemein barock."
+   },
+   "mj-v4": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Heiligenschein und Rubens-Körper, stimmig."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Erzählt eine Szene mit den Jüngern."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Korrekt, eher Renaissance als Rubens."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 5,
+    "q": 4,
+    "note": "Rubens-Putten und Selfie-Pose: witzig und stilsicher."
+   },
+   "mj-v1": {
+    "t": 3,
+    "v": 2,
+    "i": 3,
+    "a": 2,
+    "q": 1,
+    "note": "Motiv erkennbar, Ausführung roh."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Ausdrucksstark, echte Rubens-Anmutung."
+   },
+   "mj-v7": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Smartphone fehlt, wirkt eher wie Rembrandt."
+   }
+  },
+  "lost-child": {
+   "mj-v6-1": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Eis und braune Pflanzen da, Himmel nicht düster."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Alle Klimamotive inkl. Pilze, dramatisches Licht."
+   },
+   "mj-v4": {
+    "t": 2,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Ruhig und sauber, die Zerstörung fehlt."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Sehr vollständig und stimmungsvoll."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Ölfilm und Treibgut, Kind im Fokus."
+   },
+   "mj-v7": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Weite Komposition, Kind zu klein."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Rückenansicht, düster, weniger Details."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Kind im Boot erkennbar, sonst wenig."
+   },
+   "mj-v8-2": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Stille Szene, Wüste und Pilze fehlen."
+   }
+  },
+  "ship-quicksand": {
+   "mj-v4": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 3,
+    "note": "Arche und Tiere, aber Sturm statt Dürre."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 2,
+    "q": 1,
+    "note": "Tiere erkennbar, Schiff kaum."
+   },
+   "mj-v7": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Riesiges Schiff in flacher Ebene, wenig Treibsand."
+   },
+   "mj-v6-1": {
+    "t": 3,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Viele Tiere im Schlamm, aber Masten trotz „No sail“."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Treibsand als Strudel, Dürre klar."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Dürre und Treibsand überzeugend."
+   },
+   "chatgpt": {
+    "t": 4,
+    "v": 5,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Fügt Noah hinzu und erzählt die Geschichte."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Eher Wrack im Watt, keine Tiere."
+   },
+   "gemini-nb3": {
+    "t": 3,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Viele Tiere, aber Masten trotz „No sail“."
+   }
+  },
+  "last-supper": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Abendmahl-Komposition mit Lichtkegel, klare Mitte."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Gedränge statt Abendmahl-Tafel."
+   },
+   "mj-v7": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Porträthaft, Abendmahl nur angedeutet."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Da-Vinci-Komposition mit Heiligenschein."
+   },
+   "mj-v6-1": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 3,
+    "q": 4,
+    "note": "Tafel und Mitte stimmen, düster und flach."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 5,
+    "note": "Original-Komposition, Fenster, Licht: sehr sauber."
+   },
+   "mj-v9": {
+    "t": 3,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Um sie herum Männer statt Frauen."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Gesichter erkennbar, Komposition fehlt."
+   },
+   "mj-v4": {
+    "t": 4,
+    "v": 4,
+    "i": 5,
+    "a": 5,
+    "q": 4,
+    "note": "Eigenständig und eindringlich, weniger da Vinci."
+   }
+  },
+  "robot-supper": {
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Abendmahl angedeutet, Roboter spielzeughaft."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Roboter in Gewändern, Heiligenschein, sehr erzählerisch."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Symmetrisch und korrekt, Gesichter gleichförmig."
+   },
+   "mj-v4": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 3,
+    "note": "Mitte erinnert an eine Filmfigur, Abendmahl vage."
+   },
+   "mj-v6-1": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 3,
+    "q": 4,
+    "note": "Korrekt, aber steril, wenig Rembrandt."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 3,
+    "note": "Abendmahl-Breite mit Lichtstrahl, Figuren unscharf."
+   },
+   "mj-v7": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Rembrandt-Licht auf der Mitte, stark."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Düster, Gegenüber teils Menschen."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Da-Vinci-Anordnung mit Heiligenschein."
+   }
+  },
+  "fibonacci-aurora": {
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Pfad, Spirale, Polarlicht: alles da."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Biomorph und leuchtend, sehr dicht."
+   },
+   "mj-v6-1": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Spirale eher Galaxie, Polarlicht schwach."
+   },
+   "mj-v4": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Spiralweg ohne Polarlicht."
+   },
+   "mj-v1": {
+    "t": 3,
+    "v": 2,
+    "i": 3,
+    "a": 2,
+    "q": 1,
+    "note": "Grüner Bogen mit Treppe, sonst wenig."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 3,
+    "note": "Sehr detailreich, fast überladen."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 4,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Eigenständige Farbwahl, stark biomorph."
+   },
+   "mj-v8-2": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Starke Sogwirkung, niedriger Blickwinkel."
+   },
+   "mj-v7": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Schön, aber kaum biomorph."
+   }
+  },
+  "dali-valley": {
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 2,
+    "q": 1,
+    "note": "Berg und Fluss, sonst wenig."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Viele Dalí-Zitate, Labyrinth, Wasserfall."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Labyrinth und hängende Berge, ruhig."
+   },
+   "mj-v4": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Schöne Schlucht, Labyrinth und Kopfstand fehlen."
+   },
+   "mj-v8-2": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Idyll mit hängenden Felsen, wenig Dalí."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Kopfstehende Berge und Labyrinth klar."
+   },
+   "mj-v7": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Schöne Landschaft, kaum surreal."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Am konsequentesten surreal und verdreht."
+   },
+   "mj-v6-1": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Wasserfall und Licht, Kopfstand fehlt."
+   }
+  },
+  "alice-wonderland": {
+   "mj-v7": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Rote Welt mit Hase, weitere Figuren fehlen."
+   },
+   "mj-v6-1": {
+    "t": 2,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Stimmung ja, Figuren fehlen."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 4,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Starke Biolumineszenz, Figuren kaum."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Alle fünf Figuren in leuchtender Welt."
+   },
+   "mj-v4": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Grafisch stark, Figuren nur Silhouetten."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 2,
+    "q": 1,
+    "note": "Pastellige Skizze, Figuren kaum."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Alle Figuren, Grinsekatze, leuchtende Quallen."
+   }
+  },
+  "space-opera-rembrandt": {
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Bühne und Menge, Details verschwimmen."
+   },
+   "mj-v7": {
+    "t": 3,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Monumental, aber die Frau fliegt nicht."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Gold-Rot und Wachen, Frau steht eher."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Fliegende Frau, Wachen, Raumschiffe: komplett."
+   },
+   "mj-v6-1": {
+    "t": 4,
+    "v": 4,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Engelsflügel und Kosmos, sehr dramatisch."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Bögen wie Raffaels Schule von Athen, mit Weltraum."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Genau drei Wachen, Schwebende im Zentrum."
+   },
+   "mj-v4": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Bühnenlicht stark, Weltraum und Wachen fehlen."
+   },
+   "mj-v8-2": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Schwebend im Opernhaus, wenig Weltraum."
+   }
+  },
+  "wood-samples": {
+   "mj-v1": {
+    "t": 4,
+    "v": 3,
+    "i": 3,
+    "a": 3,
+    "q": 2,
+    "note": "Idee erkennbar, Holz wirkt wie Rinde."
+   },
+   "mj-v7": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Klar und minimal."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Eher Foto als Illustration."
+   },
+   "mj-v8-2": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Nur Hände, sehr reduziert."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Feine, ruhige Illustration."
+   },
+   "mj-v6-1": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Torso mit Brettern, schlicht."
+   },
+   "mj-v4": {
+    "t": 5,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Comicartig, korrekt."
+   },
+   "gemini": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Musterfächer in Händen, ruhig."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 5,
+    "q": 4,
+    "note": "Natürliche Farben, sehr harmonisch."
+   }
+  },
+  "ronaldo-aged": {
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 5,
+    "note": "Glaubhaft gealtert, Stadion als Kontext."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 5,
+    "note": "Gealtert, Trikot als Verweis."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 1,
+    "q": 1,
+    "note": "Karikatur, nicht realistisch."
+   },
+   "mj-v4": {
+    "t": 2,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Nicht gealtert."
+   },
+   "mj-v6-1": {
+    "t": 2,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Nicht gealtert."
+   },
+   "mj-v7": {
+    "t": 2,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Nicht gealtert, gemalt statt realistisch."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Nur leicht gealtert."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Deutlich gealtert, Falten glaubhaft."
+   }
+  },
+  "pizza-world": {
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Fröhlich, Pizzawelt, Disney-Look."
+   },
+   "mj-v7": {
+    "t": 4,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Starkes Pizza-Portal, Kind nicht sichtbar fröhlich."
+   },
+   "mj-v6-1": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 3,
+    "q": 4,
+    "note": "Höhle mit Pizza, kaum Pizzawelt, kein Disney."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Höhle aus Pizzateig, Kind von hinten."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Tor in eine Pizzalandschaft, sehr Disney."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Pizza-Portal mit Käsewasserfällen, verspielt."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 5,
+    "q": 4,
+    "note": "Pizza-Schloss, schwebende Pizzen, voller Ideen."
+   },
+   "mj-v1": {
+    "t": 3,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Kind und Pizza, sonst roh."
+   },
+   "mj-v4": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Tür zur Riesenpizza, ruhig statt euphorisch."
+   }
+  },
+  "robot-painter": {
+   "gemini-nb3": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Rubens-Gemälde, Atelier eher altmodisch."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Roboter und Bild erkennbar, sehr roh."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Ruhiges, minimales Atelier, Rubens auf der Leinwand."
+   },
+   "mj-v6-1": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Malt abstrakt statt Meisterwerk."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Modernes Loft, mehrere Rubens-Werke."
+   },
+   "mj-v8-2": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Nah dran, Gemälde unklar."
+   },
+   "mj-v7": {
+    "t": 4,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Malt Mona Lisa statt Rubens."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Modern, minimal, Rubens-Motiv: alles passt."
+   },
+   "mj-v4": {
+    "t": 4,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Ruhig, aber Gemälde kaum Rubens."
+   }
+  },
+  "cat-hoody": {
+   "mj-v7": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Kapuze auf, große Augen leicht verniedlicht."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Wie ein echtes Handyfoto."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Natürlich, Pfoten und Proportionen stimmen."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 2,
+    "q": 1,
+    "note": "Kapuze erkennbar, Katze verzerrt."
+   },
+   "mj-v6-1": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Porträt, wirkt leicht gemalt."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Rote Kapuze mit Fell, charaktervoll."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Sehr realistisch und sauber."
+   },
+   "mj-v8-2": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Filmisches Licht, ausdrucksstark."
+   },
+   "mj-v4": {
+    "t": 5,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Wirkt gemalt, wenig realistisch."
+   }
+  },
+  "microorganism": {
+   "mj-v7": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Dynamisch, aber keine Ordnung."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Einzeller in klar geordnetem Raster."
+   },
+   "mj-v8-2": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Viel Chaos statt Ordnung."
+   },
+   "mj-v4": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Farbenfroh, aber chaotisch."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Geordnetes Gitter, realistisch."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Wabenmuster als Ordnung, schön."
+   },
+   "mj-v1": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 2,
+    "q": 1,
+    "note": "Raster aus Zellen, roh."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Ordnung als Schaltkreis, kluge Idee."
+   },
+   "mj-v6-1": {
+    "t": 2,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Schön, aber keine Ordnung."
+   }
+  },
+  "robot-doctor": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Fürsorge sehr spürbar, Monitore stimmig."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Klar und realistisch."
+   },
+   "mj-v8-2": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Kühl, wenig Fürsorge."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Frau und Roboter erkennbar, roh."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Warmes Licht, Pflanzen, ruhig."
+   },
+   "mj-v4": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 3,
+    "q": 3,
+    "note": "Illustrativ statt realistisch."
+   },
+   "mj-v3": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 3,
+    "note": "Stimmung passt, Details weich."
+   },
+   "mj-v6-1": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Innige Nähe, sehr grün."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Modern und korrekt."
+   },
+   "mj-v7": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Blumen als Geste, berührend."
+   }
+  },
+  "sustainable-future": {
+   "mj-v7": {
+    "t": 3,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Elegante Collage, Typografie fehlt."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Schön, Lösungen kaum gezeigt."
+   },
+   "mj-v6-1": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Insel mit Windrädern, Typografie fehlt."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Alle Lösungen plus Typografie, plakativ."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Infografik mit allen vier Bereichen."
+   },
+   "mj-v9": {
+    "t": 3,
+    "v": 4,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Schöne Weltkugel, Typografie fehlt."
+   },
+   "mj-v5": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 2,
+    "note": "Unsinniger Text, Inhalt dünn."
+   },
+   "mj-v4": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 3,
+    "q": 2,
+    "note": "Text unleserlich, wenig Lösungen."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Grüne Formen, Thema vage."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Alle Lösungen mit sauberen Beschriftungen."
+   }
+  },
+  "space-opera-theater": {
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Goldener Saal, sonst roh."
+   },
+   "mj-v6-1": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Monumentaler Saal, Frau von hinten."
+   },
+   "mj-v5": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Klassisches Opernhaus, Zukunft fehlt."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 3,
+    "note": "Ausdrucksstark, Raum unklar."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Frau vorne, futuristische Bühne, Orchester."
+   },
+   "mj-v7": {
+    "t": 3,
+    "v": 3,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Gewaltiger Raum, Frau fehlt im Vordergrund."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Rembrandt-Licht und Sci-Fi-Bühne."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Emotion, Weltraumkuppel, Publikum: komplett."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Singende Frau vor Weltraumbühne."
+   },
+   "mj-v4": {
+    "t": 4,
+    "v": 4,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Maske als eigene Idee, weniger Rembrandt."
+   }
+  },
+  "striking-portrait": {
+   "mj-v8-2": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Muster und Blickkontakt, Symbolik fehlt."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Gesicht frontal, sehr roh."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Granatapfel und Schlüssel als Symbole, sehr da Vinci."
+   },
+   "mj-v4": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Zwei Bilder statt eines Porträts."
+   },
+   "mj-v6-1": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Kräftige Kontraste, Symbolik schwach."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Intensiver Blick, Rose als Symbol."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 5,
+    "q": 4,
+    "note": "Vanitas-Symbole, Landschaft: Renaissance pur."
+   },
+   "mj-v7": {
+    "t": 4,
+    "v": 4,
+    "i": 5,
+    "a": 4,
+    "q": 4,
+    "note": "Mutige Collage, weniger Renaissance."
+   },
+   "mj-v5": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Prächtige Muster, wenig Symbolik."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Da-Vinci-Landschaft, Rose, Blickkontakt."
+   }
+  },
+  "dragon-rider": {
+   "mj-v4": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Reiter und Drache, Prinzessin fehlt."
+   },
+   "mj-v5": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Schöner Flug, Prinzessin fehlt."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Rettung im Moment, Ketten, brennende Burg."
+   },
+   "mj-v1": {
+    "t": 2,
+    "v": 2,
+    "i": 2,
+    "a": 2,
+    "q": 1,
+    "note": "Drache und Reiter angedeutet."
+   },
+   "gemini": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Greift nach der Prinzessin, viel Dramatik."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Burgmauer, Wachen, Feuer: volle Szene."
+   },
+   "mj-v6-1": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 5,
+    "q": 4,
+    "note": "Bildgewaltig, Prinzessin fehlt."
+   },
+   "mj-v8-2": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Burg da, Prinzessin fehlt."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 5,
+    "q": 4,
+    "note": "Gefesselte Prinzessin, Sturzflug: sehr filmisch."
+   },
+   "mj-v7": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Flug über Wolken, Prinzessin fehlt."
+   }
+  },
+  "text-menu": {
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Alle Zeilen fehlerfrei, sauberes Layout."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 5,
+    "q": 5,
+    "note": "Fehlerfrei, schöne Kreideschrift, warmes Licht."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Fast fehlerfrei, Akzent auf „Lärche“; stimmungsvolle Szene."
+   }
+  },
+  "text-poster": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 5,
+    "note": "Alles korrekt, klares Raster."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 5,
+    "note": "Fehlerfrei, sehr Swiss Style."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Als fotografiertes Plakat, Sticker klein und grau."
+   }
+  },
+  "info-water": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Sechs Begriffe, Pfeile logisch."
+   },
+   "mj-v9": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "„Runoff“ fehlt, Begriffe nur im Kreis."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 5,
+    "note": "Nummeriert, Pfeile und Orte stimmen."
+   }
+  },
+  "info-dish": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Schnitzel mit Erdäpfelsalat, Preiselbeeren, Zitrone; erfundenes Café-Logo am Teller."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 5,
+    "note": "Alle Beilagen, klassisches Beisl, sehr glaubhaft."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 5,
+    "i": 3,
+    "a": 3,
+    "q": 3,
+    "note": "Beilagen da, Schnitzel wirkt ausgefranst und doppelt."
+   }
+  },
+  "count-fruit": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "7 Äpfel, 3 Birnen, eine Reihe; Deko am Rand."
+   },
+   "mj-v9": {
+    "t": 2,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Nur 5 Äpfel statt 7."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Exakt 7 und 3, ganz reduziert."
+   }
+  },
+  "color-binding": {
+   "chatgpt": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Farben stimmen, Hund sitzt nicht neben dem Stuhl auf gleicher Höhe, aber nah."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Alle Farben korrekt, liebevolles Kinderbuch."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Farben stimmen, Hund bekommt einen eigenen Stuhl."
+   }
+  },
+  "logic-clock": {
+   "gemini-nb3": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Etwa 7:25, Kalender korrekt; Zeiger nicht ganz exakt."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 5,
+    "q": 5,
+    "note": "7:25 stimmt, Kalender klar, schönes Morgenlicht."
+   },
+   "mj-v9": {
+    "t": 2,
+    "v": 2,
+    "i": 3,
+    "a": 5,
+    "q": 4,
+    "note": "Uhr zeigt etwa 9:50, Kalender klein."
+   }
+  },
+  "logic-mirror": {
+   "chatgpt": {
+    "t": 3,
+    "v": 3,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Uhr links stimmt, Spiegelbild der Hand sitzt seitenverkehrt."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Hand und Uhr im Spiegel logisch richtig."
+   },
+   "mj-v9": {
+    "t": 2,
+    "v": 2,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Uhr am erhobenen Handgelenk, Logik verfehlt; sehr stimmungsvoll."
+   }
+  },
+  "logic-flags": {
+   "mj-v9": {
+    "t": 4,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Reihenfolge stimmt, Farben verblasst, Schrift auf Brasilien wirr."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Korrekt, im Wind, sauber."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Korrekt, Bergkulisse, nur Schrift leicht fehlerhaft."
+   }
+  },
+  "hands-piano": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Zehn Finger, Ring links, Flügel; Tastenmuster stimmt."
+   },
+   "gemini-nb3": {
+    "t": 4,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Hände sehr echt, aber Klavier statt Flügel."
+   },
+   "mj-v9": {
+    "t": 3,
+    "v": 4,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Stimmungsvoll, Finger schwer zählbar, Ring eher rechts."
+   }
+  },
+  "group-toast": {
+   "mj-v9": {
+    "t": 3,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 3,
+    "note": "Lebendig, aber Personen und Gläser kaum zählbar, Hände verschmelzen."
+   },
+   "chatgpt": {
+    "t": 4,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Fünf Personen, ein Glas fehlt im Anstoßen."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Fünf Personen, Gläser und Hände sauber."
+   }
+  },
+  "photo-glass": {
+   "gemini-nb3": {
+    "t": 4,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Sauberes Produktfoto, Lichtbrechung schwach."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 5,
+    "note": "Landschaft bricht sichtbar durchs Glas, Gegenlicht."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Schwarzer Schiefer, mehr als halb voll."
+   }
+  },
+  "photo-salzburg": {
+   "gemini-nb3": {
+    "t": 4,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Getreidegasse mit Festung; Radfahrer scharf statt verwischt."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Echter Filmlook, Unschärfe nur am Rad."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Festung, Dom, Bewegungsunschärfe; Mozart-Schild etwas touristisch."
+   }
+  },
+  "style-ukiyoe": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Holzmaserung, Kartusche, Morgensonne: sehr echt."
+   },
+   "gemini-nb3": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Eher Aquarell, Holzschnitt-Charakter schwach."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Kräftige Konturen, flache Farben."
+   }
+  },
+  "style-vangogh": {
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 5,
+    "q": 4,
+    "note": "Wirbelnder Himmel wie Sternennacht, Fuchs klein."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 5,
+    "note": "Dicker Farbauftrag, Fuchs im Fokus."
+   },
+   "gemini-nb3": {
+    "t": 4,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Pastos, aber Wirbel zurückhaltend."
+   }
+  },
+  "style-bauhaus": {
+   "mj-v9": {
+    "t": 3,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Zusätzliche Braun- und Grautöne, eher Linolschnitt."
+   },
+   "gemini-nb3": {
+    "t": 4,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Starke Geometrie, nur drei Farben; Text war nicht verlangt."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Klare Formen, exakt drei Farben."
+   }
+  },
+  "3d-village": {
+   "mj-v9": {
+    "t": 3,
+    "v": 4,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Mehr als drei Chalets, eher Fels als Quadrat."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Drei Chalets, Zwiebelturm, Lift, sauber isometrisch."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Alles da, warmes Licht, Tilt-Shift."
+   }
+  },
+  "3d-robot": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Fröhlich, Pfannkuchen in der Luft, viel Charme."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Korrekt, Pfannkuchen wirkt hart, eher nüchtern."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Echte Figur auf Sockel, Butter am Pfannkuchen."
+   }
+  },
+  "brand-honey": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 4,
+    "note": "Etikett komplett, Bergmotiv, Alpenkulisse."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Text klein und teils unscharf, Papierdeckel charmant."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 5,
+    "note": "Etikett fehlerfrei und rund, schlicht."
+   }
+  },
+  "brand-logo": {
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Zwei Farben, Ü korrekt, Mühlstein und Ähre verbunden."
+   },
+   "chatgpt": {
+    "t": 4,
+    "v": 5,
+    "i": 3,
+    "a": 3,
+    "q": 4,
+    "note": "Korrekt, aber eher Illustration als Logo."
+   },
+   "mj-v9": {
+    "t": 5,
+    "v": 5,
+    "i": 5,
+    "a": 5,
+    "q": 4,
+    "note": "Reduziert, Ähre wächst aus dem Stein, sehr logotauglich."
+   }
+  },
+  "comic-rain": {
+   "mj-v9": {
+    "t": 4,
+    "v": 4,
+    "i": 4,
+    "a": 4,
+    "q": 3,
+    "note": "Story stimmt, Gesicht in zwei Feldern grau, Schirm türkis."
+   },
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 5,
+    "note": "Gleiche Figur, klare Story, blauer Schirm."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Story stimmt, Figur konstant."
+   }
+  },
+  "comic-goat": {
+   "chatgpt": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 5,
+    "q": 5,
+    "note": "Sechs Ansichten, Schal immer lila, klare Ausdrücke."
+   },
+   "gemini-nb3": {
+    "t": 5,
+    "v": 5,
+    "i": 4,
+    "a": 4,
+    "q": 4,
+    "note": "Vollständig, Seitenansicht steht zweibeinig."
+   },
+   "mj-v9": {
+    "t": 4,
+    "v": 5,
+    "i": 3,
+    "a": 4,
+    "q": 4,
+    "note": "Alle Ansichten, ohne Beschriftung, Ausdrücke weniger klar."
+   }
+  }
+ }
+}

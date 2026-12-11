@@ -102,3 +102,16 @@ Ab dann wird jeder Push auf `main` automatisch veröffentlicht.
 npx wrangler login
 npm run deploy
 ```
+
+## Bewertungen (`public/data/ratings.json`)
+
+Jedes Bild hat fünf Noten von 1 bis 5: `t` Prompt-Treue, `v` Verständnis, `i` Interpretation, `a` Ästhetik, `q` Technik, dazu `note` (kurze Begründung).
+`by: "andi"` markiert geprüfte Noten. Die Beste Umsetzung je Prompt und die Rangliste rechnet die App selbst.
+
+Korrigieren: In der App oben rechts „Funktionen“ → „Bewertungen bearbeiten“ einschalten. Änderungen bleiben im Browser.
+Danach „Bewertungen exportieren“, die Datei `ratings.json` nach `public/data/` legen, committen, pushen.
+
+## Zusatzfunktionen
+
+Standardmäßig aus, über „Funktionen“ einschaltbar: Vergleichsregler, Zeitreise abspielen, Bewertung im Detail, Bewertungen bearbeiten.
+Feld `short` bei einem Modell (z. B. „NB 3“) ist die Kurzform für die Modellleiste am Handy.
